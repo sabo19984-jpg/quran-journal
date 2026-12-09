@@ -1,0 +1,126 @@
+{
+  "spec": "QJ-Canon v1 (approved 30 Nov 2026)",
+  "note": "canonical = exact UTF-8 text that is hashed; sha256 = expected lowercase hex",
+  "vectors": [
+    {
+      "id": "N1",
+      "input": {"v":1,"type":"note","surah":18,"note_id":"018-q03","body":"Sabr aur shukr."},
+      "canonical": "{\"body\":\"Sabr aur shukr.\",\"note_id\":\"018-q03\",\"surah\":18,\"type\":\"note\",\"v\":1}",
+      "sha256": "abdc97665870101b5da5dfbb3499221b2de616546f68c03344eb9316d879398e"
+    },
+    {
+      "id": "N2",
+      "input": {"v":1,"type":"note","surah":18,"note_id":"018-own","body":""},
+      "canonical": "{\"body\":\"\",\"note_id\":\"018-own\",\"surah\":18,\"type\":\"note\",\"v\":1}",
+      "sha256": "471a176b18836183d39c42f1c9ec9bc9715b73cac9106d03825af9a34b6db411"
+    },
+    {
+      "id": "N3",
+      "input": {"v":1,"type":"note","surah":1,"note_id":"001-q01","body":"Caf\u00e9"},
+      "canonical": "{\"body\":\"Café\",\"note_id\":\"001-q01\",\"surah\":1,\"type\":\"note\",\"v\":1}",
+      "sha256": "a91f2aff4d652c8455d938107bd83f9649c88e4324e8cd68dc71b73314442e9f"
+    },
+    {
+      "id": "N4",
+      "input": {"v":1,"type":"note","surah":1,"note_id":"001-q01","body":"Cafe\u0301"},
+      "canonical": "{\"body\":\"Café\",\"note_id\":\"001-q01\",\"surah\":1,\"type\":\"note\",\"v\":1}",
+      "sha256": "a91f2aff4d652c8455d938107bd83f9649c88e4324e8cd68dc71b73314442e9f"
+    },
+    {
+      "id": "N5",
+      "input": {"v":1,"type":"note","surah":2,"note_id":"002-own","body":"Line1\nTab\t\"q\" \\ \u0001 \u0627\u0644\u0644\u0647"},
+      "canonical": "{\"body\":\"Line1\\nTab\\t\\\"q\\\" \\\\ \\u0001 الله\",\"note_id\":\"002-own\",\"surah\":2,\"type\":\"note\",\"v\":1}",
+      "sha256": "b8da93c05b470410744ac010eb88d37ab2caf0b6bd87940abca2f9353eb83935"
+    },
+    {
+      "id": "B1",
+      "input": {"v":1,"type":"bookmark","surah":18,"ayah":75,"active":true},
+      "canonical": "{\"active\":true,\"ayah\":75,\"surah\":18,\"type\":\"bookmark\",\"v\":1}",
+      "sha256": "79c0063e96e49e2ec38bd23db472b25d7f76cd5ffba92180be78f9634f37fc88"
+    },
+    {
+      "id": "B2",
+      "input": {"v":1,"type":"bookmark","surah":18,"ayah":75,"active":false},
+      "canonical": "{\"active\":false,\"ayah\":75,\"surah\":18,\"type\":\"bookmark\",\"v\":1}",
+      "sha256": "64c6a13102f9d91c280c3ccd1cfd75b532a2fadaf58e9d11a34b5122fbdfa710"
+    },
+    {
+      "id": "C1",
+      "input": {"v":1,"type":"completion","surah":36,"done":true},
+      "canonical": "{\"done\":true,\"surah\":36,\"type\":\"completion\",\"v\":1}",
+      "sha256": "e0d2f77f8f8eb65667f02a078ddd51f83e25af2b41ee986f8c42be38c951e247"
+    },
+    {
+      "id": "C2",
+      "input": {"v":1,"type":"completion","surah":36,"done":false},
+      "canonical": "{\"done\":false,\"surah\":36,\"type\":\"completion\",\"v\":1}",
+      "sha256": "8867fedd997272056c91ba21411c90092dcc19407ec19b8ace2012a269255656"
+    },
+    {
+      "id": "R1",
+      "input": {"v":1,"type":"reading","surah":18,"ayah":75},
+      "canonical": "{\"ayah\":75,\"surah\":18,\"type\":\"reading\",\"v\":1}",
+      "sha256": "90252dc107f3e2ec5bbade99502f660f5aac0de62f7e92141a9fb7223cc58866"
+    },
+    {
+      "id": "R2",
+      "input": {"v":1,"type":"reading","surah":114,"ayah":null},
+      "canonical": "{\"ayah\":null,\"surah\":114,\"type\":\"reading\",\"v\":1}",
+      "sha256": "47c5748f0ed78fb6098efa749935944a106860e7c3e73da36ac14d916524be66"
+    },
+    {
+      "id": "P1",
+      "input": {"v":1,"type":"pref","key":"sidebar_filter","value":"all"},
+      "canonical": "{\"key\":\"sidebar_filter\",\"type\":\"pref\",\"v\":1,\"value\":\"all\"}",
+      "sha256": "7c46cdce2220e40e544a8bed67d9401c2e48c418d5b3bf5edb541e8fbd166e47"
+    },
+    {
+      "id": "P2",
+      "input": {"v":1,"type":"pref","key":"font_scale_pct","value":110},
+      "canonical": "{\"key\":\"font_scale_pct\",\"type\":\"pref\",\"v\":1,\"value\":110}",
+      "sha256": "7145414c39bc21e96471b6c37ff0baf022b188ccdb95540cafefbb5c4450fad6"
+    },
+    {
+      "id": "P3",
+      "input": {"v":1,"type":"pref","key":"reader","value":{"size":{"body":18,"arabic":28},"order":["ar","tr"],"show":true,"note":null}},
+      "canonical": "{\"key\":\"reader\",\"type\":\"pref\",\"v\":1,\"value\":{\"note\":null,\"order\":[\"ar\",\"tr\"],\"show\":true,\"size\":{\"arabic\":28,\"body\":18}}}",
+      "sha256": "efc31c54988ccc12d9ae2e59f7dc2cc2a8f8b596d50a8ce07a9a85704efb12dd"
+    },
+    {
+      "id": "P4",
+      "input": {"value":{"show":true,"note":null,"order":["ar","tr"],"size":{"arabic":28,"body":18}},"key":"reader","type":"pref","v":1},
+      "canonical": "{\"key\":\"reader\",\"type\":\"pref\",\"v\":1,\"value\":{\"note\":null,\"order\":[\"ar\",\"tr\"],\"show\":true,\"size\":{\"arabic\":28,\"body\":18}}}",
+      "sha256": "efc31c54988ccc12d9ae2e59f7dc2cc2a8f8b596d50a8ce07a9a85704efb12dd"
+    },
+    {
+      "id": "P5",
+      "input": {"v":1,"type":"pref","key":"reader","value":{"size":{"body":18,"arabic":28},"order":["tr","ar"],"show":true,"note":null}},
+      "canonical": "{\"key\":\"reader\",\"type\":\"pref\",\"v\":1,\"value\":{\"note\":null,\"order\":[\"tr\",\"ar\"],\"show\":true,\"size\":{\"arabic\":28,\"body\":18}}}",
+      "sha256": "15d06fcd7992267a9fedf752463954b3b96df815bb9e535d48bb3c2f26df4849"
+    },
+    {
+      "id": "P6",
+      "input": {"v":1,"type":"pref","key":"empty_test","value":{"a":"","b":[],"c":{},"d":null,"e":false,"f":0}},
+      "canonical": "{\"key\":\"empty_test\",\"type\":\"pref\",\"v\":1,\"value\":{\"a\":\"\",\"b\":[],\"c\":{},\"d\":null,\"e\":false,\"f\":0}}",
+      "sha256": "7b7c9b74fd8ec2b43c842d7d4ff9e282c1c78684d0d2f2fa558e7ef3ce490d7c"
+    },
+    {
+      "id": "M1",
+      "manifest_items": [["note","018-q03","abdc97665870101b5da5dfbb3499221b2de616546f68c03344eb9316d879398e"],["bookmark","018:075","79c0063e96e49e2ec38bd23db472b25d7f76cd5ffba92180be78f9634f37fc88"],["completion","036","e0d2f77f8f8eb65667f02a078ddd51f83e25af2b41ee986f8c42be38c951e247"],["reading","self","90252dc107f3e2ec5bbade99502f660f5aac0de62f7e92141a9fb7223cc58866"],["pref","font_scale_pct","7145414c39bc21e96471b6c37ff0baf022b188ccdb95540cafefbb5c4450fad6"]],
+      "canonical": "bookmark\t018:075\t79c0063e96e49e2ec38bd23db472b25d7f76cd5ffba92180be78f9634f37fc88\ncompletion\t036\te0d2f77f8f8eb65667f02a078ddd51f83e25af2b41ee986f8c42be38c951e247\nnote\t018-q03\tabdc97665870101b5da5dfbb3499221b2de616546f68c03344eb9316d879398e\npref\tfont_scale_pct\t7145414c39bc21e96471b6c37ff0baf022b188ccdb95540cafefbb5c4450fad6\nreading\tself\t90252dc107f3e2ec5bbade99502f660f5aac0de62f7e92141a9fb7223cc58866\n",
+      "sha256": "065832a81a45809f8e847cbea1c16dbfc2be9e0874442f73615515da070527f1"
+    },
+    {
+      "id": "M2",
+      "manifest_items": [],
+      "canonical": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "M1s",
+      "manifest_items": [["reading","self","90252dc107f3e2ec5bbade99502f660f5aac0de62f7e92141a9fb7223cc58866"],["note","018-q03","abdc97665870101b5da5dfbb3499221b2de616546f68c03344eb9316d879398e"],["pref","font_scale_pct","7145414c39bc21e96471b6c37ff0baf022b188ccdb95540cafefbb5c4450fad6"],["bookmark","018:075","79c0063e96e49e2ec38bd23db472b25d7f76cd5ffba92180be78f9634f37fc88"],["completion","036","e0d2f77f8f8eb65667f02a078ddd51f83e25af2b41ee986f8c42be38c951e247"]],
+      "canonical": "bookmark\t018:075\t79c0063e96e49e2ec38bd23db472b25d7f76cd5ffba92180be78f9634f37fc88\ncompletion\t036\te0d2f77f8f8eb65667f02a078ddd51f83e25af2b41ee986f8c42be38c951e247\nnote\t018-q03\tabdc97665870101b5da5dfbb3499221b2de616546f68c03344eb9316d879398e\npref\tfont_scale_pct\t7145414c39bc21e96471b6c37ff0baf022b188ccdb95540cafefbb5c4450fad6\nreading\tself\t90252dc107f3e2ec5bbade99502f660f5aac0de62f7e92141a9fb7223cc58866\n",
+      "sha256": "065832a81a45809f8e847cbea1c16dbfc2be9e0874442f73615515da070527f1"
+    }
+  ]
+}

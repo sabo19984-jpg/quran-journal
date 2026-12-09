@@ -1,10 +1,10 @@
 /* =========================================================
-   Quran Study Journal (Para 17–30) — Surah index
+   Quran Study Journal (Para 1–30, Surahs 1–114) — Surah index
    ---------------------------------------------------------
-   SURAH_LIST    : basic info for all 94 surahs (21–114); juz = [first, last] Para.
+   SURAH_LIST    : basic info for all 114 surahs (1–114); juz = [first, last] Para.
    SURAH_CONTENT : filled on demand. Each surah's study notes
                    live in surahs/NNN.js and call registerSurah().
-   Arabic text   : quran-arabic.js (QURAN_AR), generated from Tanzil.
+   Arabic text   : quran-arabic.js (78–114), quran-arabic-21-77.js, quran-arabic-1-20.js (QURAN_AR), generated from Tanzil.
 
    Content shape (surahs/NNN.js):
      registerSurah(N, {
@@ -20,6 +20,28 @@
    ========================================================= */
 
 const SURAH_LIST = [
+  /* Surahs 1–20 (added 2026-11-25). Ayah counts and juz from quran.com verse metadata;
+     revelation from quran.com, with Ibn Kathir / Ma'arif where they differ (13 = ikhtilaf). */
+  { number: 1, name: "Al-Fatihah", arabic: "الفاتحة", meaning: "Kholne Wali (Ibtida)", revelation: "Makki", verses: 7, juz: [1,1] },
+  { number: 2, name: "Al-Baqarah", arabic: "البقرة", meaning: "Gaaye", revelation: "Madani", verses: 286, juz: [1,3] },
+  { number: 3, name: "Aal-e-Imran", arabic: "آل عمران", meaning: "Imran ka Khandaan", revelation: "Madani", verses: 200, juz: [3,4] },
+  { number: 4, name: "An-Nisa", arabic: "النساء", meaning: "Auratein", revelation: "Madani", verses: 176, juz: [4,6] },
+  { number: 5, name: "Al-Ma'idah", arabic: "المائدة", meaning: "Dastarkhwan", revelation: "Madani", verses: 120, juz: [6,7] },
+  { number: 6, name: "Al-An'am", arabic: "الأنعام", meaning: "Maweshi (Chaupaye)", revelation: "Makki", verses: 165, juz: [7,8] },
+  { number: 7, name: "Al-A'raf", arabic: "الأعراف", meaning: "Bulandiyan (A'raf)", revelation: "Makki", verses: 206, juz: [8,9] },
+  { number: 8, name: "Al-Anfal", arabic: "الأنفال", meaning: "Maal-e-Ghanimat", revelation: "Madani", verses: 75, juz: [9,10] },
+  { number: 9, name: "At-Tawbah", arabic: "التوبة", meaning: "Tauba", revelation: "Madani", verses: 129, juz: [10,11] },
+  { number: 10, name: "Yunus", arabic: "يونس", meaning: "Yunus (as)", revelation: "Makki", verses: 109, juz: [11,11] },
+  { number: 11, name: "Hud", arabic: "هود", meaning: "Hud (as)", revelation: "Makki", verses: 123, juz: [11,12] },
+  { number: 12, name: "Yusuf", arabic: "يوسف", meaning: "Yusuf (as)", revelation: "Makki", verses: 111, juz: [12,13] },
+  { number: 13, name: "Ar-Ra'd", arabic: "الرعد", meaning: "Garaj (Baadal ki)", revelation: "Makki/Madani (ikhtilaf)", verses: 43, juz: [13,13] },
+  { number: 14, name: "Ibrahim", arabic: "إبراهيم", meaning: "Ibrahim (as)", revelation: "Makki", verses: 52, juz: [13,13] },
+  { number: 15, name: "Al-Hijr", arabic: "الحجر", meaning: "Hijr (Thamood ki Basti)", revelation: "Makki", verses: 99, juz: [14,14] },
+  { number: 16, name: "An-Nahl", arabic: "النحل", meaning: "Shahad ki Makkhi", revelation: "Makki", verses: 128, juz: [14,14] },
+  { number: 17, name: "Al-Isra", arabic: "الإسراء", meaning: "Raat ka Safar", revelation: "Makki", verses: 111, juz: [15,15] },
+  { number: 18, name: "Al-Kahf", arabic: "الكهف", meaning: "Ghaar", revelation: "Makki", verses: 110, juz: [15,16] },
+  { number: 19, name: "Maryam", arabic: "مريم", meaning: "Maryam (as)", revelation: "Makki", verses: 98, juz: [16,16] },
+  { number: 20, name: "Ta-Ha", arabic: "طه", meaning: "Ta-Ha (huroof-e-muqatta'aat)", revelation: "Makki", verses: 135, juz: [16,16] },
   { number: 21, name: "Al-Anbiya", arabic: "الأنبياء", meaning: "Anbiya (Nabi)", revelation: "Makki", verses: 112, juz: [17,17] },
   { number: 22, name: "Al-Hajj", arabic: "الحج", meaning: "Hajj", revelation: "Makki/Madani (ikhtilaf)", verses: 78, juz: [17,17] },
   { number: 23, name: "Al-Mu'minun", arabic: "المؤمنون", meaning: "Imaan Wale", revelation: "Makki", verses: 118, juz: [18,18] },
@@ -116,8 +138,24 @@ const SURAH_LIST = [
   { number: 114, name: "An-Nas",        arabic: "الناس",     meaning: "Insaan / Log",             revelation: "Makki (ikhtilaf)",  verses: 6 }
 ];
 
-/* Para (Juz) start points for Para 17–30 — checked against quran.com verse metadata (juz_number). */
+/* Para (Juz) start points for Para 1–30 — checked against quran.com verse metadata (juz_number). */
 const PARA_LIST = [
+  { number: 1, name: "Alif Laam Meem", start: "1:1" },
+  { number: 2, name: "Sayaqool", start: "2:142" },
+  { number: 3, name: "Tilkar-Rusul", start: "2:253" },
+  { number: 4, name: "Lan tanaaloo", start: "3:93" },
+  { number: 5, name: "Wal-Muhsanaat", start: "4:24" },
+  { number: 6, name: "La yuhibbullah", start: "4:148" },
+  { number: 7, name: "Wa idha sami'oo", start: "5:82" },
+  { number: 8, name: "Wa law annana", start: "6:111" },
+  { number: 9, name: "Qaalal-mala'u", start: "7:88" },
+  { number: 10, name: "Wa'lamoo", start: "8:41" },
+  { number: 11, name: "Ya'tadhiroon", start: "9:93" },
+  { number: 12, name: "Wa ma min daabbah", start: "11:6" },
+  { number: 13, name: "Wa ma ubarri'u", start: "12:53" },
+  { number: 14, name: "Rubama", start: "15:1" },
+  { number: 15, name: "Subhanal-ladhi", start: "17:1" },
+  { number: 16, name: "Qaala alam", start: "18:75" },
   { number: 17, name: "Iqtaraba lin-naas", start: "21:1" },
   { number: 18, name: "Qad aflaha", start: "23:1" },
   { number: 19, name: "Wa qaalal-ladheena", start: "25:21" },
@@ -164,8 +202,22 @@ for (let n = 78; n <= 114; n++) SURAH_STATUS[n] = "ready";
    labelled, BUT hadith numbers/wording quoted via Ibn Kathir were not separately checked on
    sunnah.com and the Roman Urdu has had no scholar review. Surahs without notes stay
    unlisted here and show "Coming Soon". */
-const EXT_PARTIAL = [21];
+const EXT_PARTIAL = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77];
 EXT_PARTIAL.forEach((n) => { SURAH_STATUS[n] = "partial"; });
+/* Hadith verification pass (sunnah.com) — surahs from 21–77 whose every collection-named hadith was checked. */
+const EXT_VERIFIED = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77];
+EXT_VERIFIED.forEach((n) => { SURAH_STATUS[n] = "ready"; });
+
+/* Surahs 1–20 (added 2026-11-25): a surah gets a status only once its notes file exists.
+   NEW_PARTIAL  = notes written, every tafsir point attributed or labelled, but at least one
+                  collection-named hadith not yet checked on sunnah.com (or another open item).
+   NEW_VERIFIED = same standard as 21–114: every collection-named hadith checked on sunnah.com
+                  (number, wording, grade); riwayaat not on sunnah.com labelled as Ibn Kathir's quotation.
+   Scholarly review of the Roman Urdu is still pending for every surah. */
+const NEW_PARTIAL = [];
+NEW_PARTIAL.forEach((n) => { SURAH_STATUS[n] = "partial"; });
+const NEW_VERIFIED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+NEW_VERIFIED.forEach((n) => { SURAH_STATUS[n] = "ready"; });
 
 const SURAH_CONTENT = {};
 

@@ -14,10 +14,16 @@
     last: "qj:lastSurah",
     bookmarks: "qj:bookmarks",
     filter: "qj:filter",
-    note: (surah, i) => `qj:note:${surah}:${i}`
+    note: (surah, i) => `qj:note:${surah}:${i}`,       // pre-ID positional key (kept current for safe rollback)
+    note2: (surah, id) => `qj:note2:${surah}:${id}`,   // notes by permanent question ID (reflection-ids.js)
+    migrated: "qjsync:notesMigrated",
+    mirror: "qjsync:legacyMirror"
   };
-  const NOTE_KEY_RE = /^qj:note:(\d{2,3}):\d{1,3}$/;
-  const BOOKMARK_RE = /^\d{2,3}:\d{1,3}$/; // ayah numbers go up to 227 (Surah 26)
+  const NOTE_KEY_RE = /^qj:note:(\d{1,3}):\d{1,3}$/;
+  const LEGACY_NOTE_RE = /^qj:note:(\d{1,3}):(\d{1,3})$/;
+  const NOTE2_RE = /^qj:note2:(\d{1,3}):([0-9a-z][0-9a-z~-]{0,39})$/;
+  const NOTE_ID_RE = /^(\d{3})-(q\d{2}|own)$/;
+  const BOOKMARK_RE = /^\d{1,3}:\d{1,3}$/; // surah 1–114, ayah numbers up to 286 (Surah 2)
 
   const store = {
     get(key, fallback) {
@@ -28,6 +34,10 @@
     },
     set(key, value) {
       try { localStorage.setItem(key, value); return true; }
+      catch (e) { return false; }
+    },
+    remove(key) {
+      try { localStorage.removeItem(key); return true; }
       catch (e) { return false; }
     },
     keys() {
@@ -60,11 +70,255 @@
   /* Which surahs have at least one non-empty saved note */
   function surahsWithNotes() {
     const out = new Set();
+    const re = legacyMode ? NOTE_KEY_RE : NOTE2_RE;
     store.keys().forEach((k) => {
-      const m = k && k.match(NOTE_KEY_RE);
+      const m = k && k.match(re);
       if (m && store.get(k, "").trim()) out.add(Number(m[1]));
     });
     return out;
+  }
+
+  /* ---------- Reflection-question IDs (reflection-ids.js) ----------
+     Notes are stored by permanent question ID. A question is matched to its ID by the SHA-256 of its
+     NFC, whitespace-normalised text, within its own Surah, against ACTIVE registry entries only.
+     Anything ambiguous makes that Surah's notes read-only — nothing is ever guessed. */
+  const REG = typeof REFLECTION_IDS === "object" && REFLECTION_IDS && REFLECTION_IDS.format === 1 ? REFLECTION_IDS : null;
+  const regEntries = (s) => (REG && REG.surahs[s] && REG.surahs[s].e) || [];
+  const entryById = (id) => {
+    const m = String(id).match(NOTE_ID_RE);
+    return m ? regEntries(Number(m[1])).find((e) => e.i === id) || null : null;
+  };
+  const entryByPos = (s, p) => regEntries(s).find((e) => e.p === p) || null;
+  const normQ = (t) => String(t).normalize("NFC").trim().replace(/\s+/g, " ");
+  // SHA-256 of a string's UTF-8 bytes. Web Crypto is used where the browser allows it (HTTPS / localhost);
+  // otherwise the built-in implementation below gives the identical result (release-check verifies it against
+  // tools/canon-vectors.json and all registry fingerprints), so notes keep working over plain HTTP or from a file.
+  function utf8Bytes(str) {
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        const d = str.charCodeAt(i + 1);
+        if (d >= 0xdc00 && d <= 0xdfff) { c = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00); i++; }
+        else c = 0xfffd;
+      } else if (c >= 0xd800 && c <= 0xdfff) c = 0xfffd;
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+  const SHA_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+  function sha256Fallback(bytes) {
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const len = bytes.length, total = ((len + 9 + 63) >> 6) << 6;
+    const msg = new Uint8Array(total);
+    msg.set(bytes);
+    msg[len] = 0x80;
+    const dv = new DataView(msg.buffer);
+    dv.setUint32(total - 8, Math.floor(len / 0x20000000));
+    dv.setUint32(total - 4, (len << 3) >>> 0);
+    const w = new Uint32Array(64);
+    for (let off = 0; off < total; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const x = w[i - 15], y = w[i - 2];
+        const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const t1 = (h + S1 + ((e & f) ^ (~e & g)) + SHA_K[i] + w[i]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
+  }
+  const subtleOK = !!(window.isSecureContext && window.crypto && window.crypto.subtle);
+  async function sha256hex(text) {
+    const bytes = utf8Bytes(text);
+    if (subtleOK) {
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", bytes);
+        return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+      } catch (e) { /* fall through to the built-in implementation */ }
+    }
+    return sha256Fallback(bytes);
+  }
+  // Fast non-cryptographic hash, only used to notice that an older app version edited a legacy key.
+  function quickHash(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761);
+      h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+  }
+  function readMirror() {
+    try { const o = JSON.parse(store.get(KEY.mirror, "{}")); return o && typeof o === "object" ? o : {}; }
+    catch (e) { return {}; }
+  }
+
+  async function resolveIds(num, prompts) {
+    if (!REG) return { ok: false, why: "question-ID registry load nahi hua" };
+    const fps = await Promise.all(prompts.map((p) => sha256hex(normQ(p))));
+    const entries = regEntries(num);
+    const active = new Map();
+    for (const e of entries) {
+      if (e.s !== "a" || !e.f) continue;
+      if (active.has(e.f)) return { ok: false, why: "registry mein do active sawaal ek jaise hain" };
+      active.set(e.f, e);
+    }
+    const own = entries.find((e) => /-own$/.test(e.i));
+    if (!own) return { ok: false, why: "own-notes ID registry mein nahi" };
+    if (new Set(fps).size !== fps.length) return { ok: false, why: "page par do sawaal ek jaise hain" };
+    const ids = [], used = new Set();
+    for (let i = 0; i < fps.length; i++) {
+      const e = active.get(fps[i]);
+      if (!e) return { ok: false, why: `sawaal ${i + 1} ki registry entry nahi mili` };
+      used.add(e.i);
+      ids.push(e.i);
+    }
+    if (used.size !== active.size) return { ok: false, why: "registry ka koi active sawaal page par nahi mila" };
+    ids.push(own.i);
+    return { ok: true, ids };
+  }
+
+  // Keep a text that must not be lost as a separate note ("~old" older app version, "~tab" another tab/window,
+  // "~prev" text replaced by an import). Such copies appear under "Unmatched notes".
+  function keepCopy(num, id, tag, text) {
+    const k = KEY.note2(num, `${id}~${tag}${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`);
+    return store.set(k, text);
+  }
+  function noteCopiesKept(num, n) {
+    toast(`${n} edit doosri jagah (doosra tab ya purana app version) se mili — "Unmatched notes" mein mehfooz hai`);
+    if (current === num) setTimeout(() => renderUnmatched(num), 0);
+  }
+
+  // Save a note by ID, never silently overwriting text this tab has not seen:
+  //  - base = the text this note box last loaded or saved; if the stored note differs from it (another tab or
+  //    window saved meanwhile), that text is kept as a "~tab" copy first;
+  //  - if the pre-ID positional key was changed by an older app version (its hash differs from our mirror),
+  //    that text is kept as an "~old" copy first.
+  // The positional key is written only for active questions of THIS Surah (an ID always belongs to its own Surah).
+  function writeNote(num, id, value, base) {
+    const idm = String(id).match(NOTE_ID_RE);
+    if (!idm || Number(idm[1]) !== num) return false;
+    const idKey = KEY.note2(num, id);
+    const cur = store.get(idKey, "");
+    let copies = 0;
+    if (base !== undefined && cur !== base && cur !== value && cur.trim()) {
+      if (!keepCopy(num, id, "tab", cur)) return false;
+      copies++;
+    }
+    const e = entryById(id);
+    const lk = e && e.s === "a" && Number.isInteger(e.p) ? KEY.note(num, e.p) : null;
+    const mirror = lk ? readMirror() : null;
+    if (lk) {
+      const lv = store.get(lk, null);
+      const ours = lv === null || (mirror[lk] !== undefined ? quickHash(lv) === mirror[lk] : lv === cur || lv === "");
+      if (!ours && lv !== value && lv !== cur && lv.trim()) {
+        if (!keepCopy(num, id, "old", lv)) return false;
+        copies++;
+      }
+    }
+    if (!store.set(idKey, value)) return false;
+    if (lk && store.set(lk, value)) {
+      mirror[lk] = quickHash(value);
+      store.set(KEY.mirror, JSON.stringify(mirror));
+    }
+    if (copies) noteCopiesKept(num, copies);
+    return true;
+  }
+
+  // One-time move of positional notes to ID keys. All-or-nothing; stops instead of guessing.
+  function migrateNotes() {
+    if (store.get(KEY.migrated, "") === "1") return { done: true, moved: 0 };
+    if (!REG) return { done: false, why: "question-ID registry load nahi hua" };
+    const valid = new Set(SURAH_LIST.map((s) => s.number));
+    const plan = [];
+    for (const k of store.keys()) {
+      const m = k && k.match(LEGACY_NOTE_RE);
+      if (!m) continue;
+      const s = Number(m[1]), p = Number(m[2]);
+      if (!valid.has(s)) return { done: false, why: `${k}: ghalat surah number` };
+      const e = entryByPos(s, p);
+      if (!e) return { done: false, why: `${k}: is position ki registry entry nahi` };
+      plan.push({ from: k, to: KEY.note2(s, e.i), value: store.get(k, "") });
+    }
+    if (new Set(plan.map((x) => x.to)).size !== plan.length) return { done: false, why: "do purani notes ek hi ID par ja rahi thin" };
+    for (const x of plan) {
+      const cur = store.get(x.to, null);
+      if (cur !== null && cur !== x.value) return { done: false, why: `${x.to} pehle se alag text ke saath maujood hai` };
+    }
+    const created = [];
+    for (const x of plan) {
+      const existed = store.get(x.to, null) !== null;
+      if (!store.set(x.to, x.value)) { created.forEach((k) => store.remove(k)); return { done: false, why: "storage mein likh nahi saka" }; }
+      if (!existed) created.push(x.to);
+    }
+    if (!plan.every((x) => store.get(x.to, null) === x.value)) {
+      created.forEach((k) => store.remove(k));
+      return { done: false, why: "migration ki tasdeeq nakaam" };
+    }
+    const mirror = {};
+    plan.forEach((x) => { mirror[x.from] = quickHash(x.value); });
+    store.set(KEY.mirror, JSON.stringify(mirror));
+    store.set(KEY.migrated, "1");
+    return { done: true, moved: plan.length };
+  }
+
+  // After a rollback to an older app and back: adopt legacy-key edits that older app made.
+  // If both the legacy key and the ID key changed, keep both (the older edit appears under "Unmatched notes").
+  function reconcileKey(k, mirror) {
+    const m = k && k.match(LEGACY_NOTE_RE);
+    if (!m) return null;
+    const s = Number(m[1]), p = Number(m[2]);
+    const v = store.get(k, null);
+    if (v === null) return null;
+    const h = quickHash(v);
+    if (mirror[k] === h) return null;
+    const e = entryByPos(s, p);
+    if (!e) return null; // cannot be mapped safely: leave untouched
+    const idKey = KEY.note2(s, e.i), idVal = store.get(idKey, "");
+    let result = "synced";
+    if (idVal !== v) {
+      const idUnchanged = mirror[k] === undefined ? idVal === "" : quickHash(idVal) === mirror[k];
+      if (idUnchanged) { if (!store.set(idKey, v)) return null; result = "adopted"; }
+      else { if (!keepCopy(s, e.i, "old", v)) return null; result = "kept"; }
+    }
+    mirror[k] = h;
+    return result;
+  }
+  function reconcileLegacy() {
+    const mirror = readMirror();
+    let adopted = 0, keptBoth = 0;
+    for (const k of store.keys()) {
+      const r = reconcileKey(k, mirror);
+      if (r === "adopted") adopted++;
+      else if (r === "kept") keptBoth++;
+    }
+    store.set(KEY.mirror, JSON.stringify(mirror));
+    return { adopted, keptBoth };
   }
 
   /* ---------- Helpers ---------- */
@@ -120,6 +374,9 @@
   let renderToken = 0;
   let filter = store.get(KEY.filter, "all");
   if (!["all", "ready", "done", "bookmarks"].includes(filter)) filter = "all";
+  const migration = migrateNotes();
+  const legacyMode = !migration.done; // migration stopped: keep the old positional keys, change nothing
+  const reconcile = legacyMode ? { adopted: 0, keptBoth: 0 } : reconcileLegacy();
 
   const el = {
     list: $("#surahList"),
@@ -264,9 +521,9 @@
       ${heroCard(meta, data)}
       ${data ? fullContent(meta, data) : isLoading ? loadingCard() : statusOf(meta.number) ? loadErrorCard(meta) : comingSoon(meta)}
       <p class="footer-note">Notes aap ke isi browser mein mehfooz hain. Doosre device par le jaane ya backup ke liye sidebar mein "Export" istemal karein.</p>
-      <p class="print-only print-footer">Quran Study Journal (Para 17–30) · Surah ${esc(meta.name)} (${meta.number}) · ${new Date().toLocaleDateString()}</p>
+      <p class="print-only print-footer">Quran Study Journal · Surah ${esc(meta.name)} (${meta.number}) · ${new Date().toLocaleDateString()}</p>
     `;
-    if (data) wireNotes(meta.number);
+    if (data) wireNotes(meta.number, data);
     syncDoneButton();
     if (isLoading) return;
     const target = focusAyah && document.getElementById(`ayah-${focusAyah}`);
@@ -429,6 +686,20 @@
     const num = meta.number;
     const body = data.sections ? sectionCards(num, data.sections) : ayahCards(num, data.ayahs || []);
 
+    // Ayah-range index: lets a long surah be studied in smaller sittings (links are ordinary deep links)
+    const secIndex = data.sections && data.sections.length >= 4 ? `
+      <nav class="card sec-index no-print" aria-label="Surah ke hisse">
+        <p class="sec-index-title">Hisson ki fehrist — ek nashist mein ek hissa padhein</p>
+        <ol class="sec-index-list">${data.sections.map((sec) => `
+          <li><a href="#/surah/${num}/${sec.from}"><span class="sec-range">${sec.from === sec.to ? sec.from : `${sec.from}–${sec.to}`}</span> ${esc(sec.title)}</a></li>`).join("")}
+        </ol>
+      </nav>` : "";
+
+    // Bismillah: in Al-Fatihah it is ayah 1 (shown in the text); At-Tawbah has none.
+    const bism = num === 1 ? "" : num === 9
+      ? `<p class="bismillah-note">Surah At-Tawbah ke shuru mein Bismillah nahi likhi jaati.</p>`
+      : `<p class="bismillah" lang="ar" dir="rtl">${BISMILLAH}</p>`;
+
     const vocab = (data.vocabulary || []).map((v) => `
       <div class="vocab-row">
         <span class="vocab-ar" lang="ar" dir="rtl">${esc(v.word)}</span>
@@ -452,13 +723,14 @@
     const reflect = prompts.map((p, i) => `
       <div class="reflect-item">
         <label for="note-${i}">${esc(p)}</label>
-        <textarea class="note" id="note-${i}" data-note="${i}" rows="3" placeholder="Yahan likhein…"></textarea>
+        <textarea class="note" id="note-${i}" data-note="${i}" rows="3" placeholder="Yahan likhein…" disabled></textarea>
         <div class="note-print" data-note-print="${i}"></div>
       </div>`).join("");
 
     return `
       <div class="section-label">${data.sections ? "Tafsir · Hisson Mein" : "Ayat ba Ayat Tafsir"}</div>
-      <p class="bismillah" lang="ar" dir="rtl">${BISMILLAH}</p>
+      ${secIndex}
+      ${bism}
       <div class="ayahs">${body}</div>
 
       <div class="wide">
@@ -476,7 +748,9 @@
           <div class="box-icon">${ICON.pen}</div>
           <h2>Personal Reflection</h2>
           <p class="box-hint no-print">Har surah ki notes alag save hoti hain.</p>
+          <p class="draft-note notes-warn" id="notesWarn" role="status" hidden></p>
           <div class="reflect">${reflect}</div>
+          <div class="unmatched" id="unmatchedNotes" hidden></div>
           <div class="save-status" id="saveStatus" aria-live="polite">Auto-save on</div>
         </section>
       </div>
@@ -507,10 +781,10 @@
   }
 
   /* ---------- Notes (auto-save, flushed on navigation / app hide) ---------- */
-  const pending = new Map(); // storage key -> value not yet written
+  const pending = new Map(); // storage key -> save callback for text not yet written
 
   function flushNotes() {
-    pending.forEach((value, key) => store.set(key, value));
+    pending.forEach((save) => save());
     const had = pending.size > 0;
     pending.clear();
     return had;
@@ -521,28 +795,39 @@
     t.style.height = t.scrollHeight + 2 + "px";
   }
 
-  function wireNotes(num) {
+  let currentActiveIds = new Set();
+  let notesReadOnly = false;
+  const liveBoxes = new Map(); // note ID -> { t, printEl, base } for the Surah on screen
+
+  function wireNotes(num, data) {
     const status = $("#saveStatus");
+    const token = renderToken;
+    const boxes = [...el.page.querySelectorAll("textarea[data-note]")];
     let timer = null;
 
-    el.page.querySelectorAll("textarea[data-note]").forEach((t) => {
-      const i = t.dataset.note;
-      const key = KEY.note(num, i);
+    liveBoxes.clear();
+    const attach = (keyOf, save, idOf) => boxes.forEach((t) => {
+      const i = Number(t.dataset.note);
+      const key = keyOf(i);
       const printEl = el.page.querySelector(`[data-note-print="${i}"]`);
       const saved = store.get(key, "");
+      const box = { t, printEl, base: saved };
+      if (idOf) liveBoxes.set(idOf(i), box);
       t.value = saved;
       printEl.textContent = saved;
+      t.disabled = false;
       requestAnimationFrame(() => autoSize(t));
+      const commit = () => { const v = t.value; const ok = save(i, v, box.base); if (ok) box.base = v; return ok; };
 
       t.addEventListener("input", () => {
         autoSize(t);
         printEl.textContent = t.value;
-        pending.set(key, t.value);
+        pending.set(key, commit);
         status.classList.remove("saved");
         status.textContent = "Saving…";
         clearTimeout(timer);
         timer = setTimeout(() => {
-          const ok = store.set(key, t.value);
+          const ok = commit();
           if (ok) pending.delete(key);
           status.classList.toggle("saved", ok);
           status.textContent = ok
@@ -552,7 +837,128 @@
         }, 400);
       });
     });
+
+    const readOnly = (why) => {
+      const w = $("#notesWarn");
+      if (w) { w.textContent = `Is surah ki notes abhi sirf parhne ke liye hain: ${why}. Aap ka data mehfooz hai.`; w.hidden = false; }
+      boxes.forEach((t) => { t.disabled = true; t.placeholder = "Notes abhi read-only hain"; });
+      currentActiveIds = new Set();
+      notesReadOnly = true;
+      renderUnmatched(num);
+    };
+
+    notesReadOnly = false;
+    if (legacyMode) { attach((i) => KEY.note(num, i), (i, v) => store.set(KEY.note(num, i), v)); return; }
+    resolveIds(num, data.reflectionPrompts || [])
+      .then((r) => {
+        if (token !== renderToken) return;
+        if (!r.ok) { readOnly(r.why); return; }
+        attach((i) => KEY.note2(num, r.ids[i]), (i, v, base) => writeNote(num, r.ids[i], v, base), (i) => r.ids[i]);
+        currentActiveIds = new Set(r.ids);
+        renderUnmatched(num);
+      })
+      .catch(() => { if (token === renderToken) readOnly("sawaal pehchaane nahi ja sake"); });
   }
+
+  // A note may be deleted only if it is NOT an active question's note: retired/unknown IDs, old positions,
+  // and kept copies (~old / ~tab / ~prev). Never while the Surah's notes are read-only.
+  function isDeletable(k) {
+    const m = k && k.match(NOTE2_RE);
+    if (!m || notesReadOnly) return false;
+    if (m[2].includes("~")) return true;
+    const e = entryById(m[2]);
+    return !e || e.s !== "a";
+  }
+
+  // Delete an unmatched note and its pre-ID positional copy, so a rollback to an older app version
+  // cannot bring it back. If that positional key holds DIFFERENT text (an unseen older-app edit), that text
+  // is kept as a separate "~old" note first — nothing else is discarded.
+  function deleteUnmatched(k) {
+    if (!isDeletable(k)) return false;
+    const m = k.match(NOTE2_RE);
+    const s = Number(m[1]), id = m[2];
+    if (!id.includes("~")) {
+      const e = entryById(id);
+      if (e && e.s === "r" && Number.isInteger(e.p)) {
+        const lk = KEY.note(s, e.p), lv = store.get(lk, null);
+        if (lv !== null) {
+          if (lv.trim() && lv !== store.get(k, "") && !keepCopy(s, id, "old", lv)) return false;
+          const mirror = readMirror();
+          store.remove(lk);
+          delete mirror[lk];
+          store.set(KEY.mirror, JSON.stringify(mirror));
+        }
+      }
+    }
+    return store.remove(k);
+  }
+
+  // Notes for this Surah that are not shown in a note box: retired/unknown IDs and kept copies.
+  // In read-only mode every note of the Surah is listed here, for reading and copying only.
+  function renderUnmatched(num) {
+    const box = $("#unmatchedNotes");
+    if (!box) return;
+    const items = [];
+    store.keys().forEach((k) => {
+      const m = k && k.match(NOTE2_RE);
+      if (!m || Number(m[1]) !== num || currentActiveIds.has(m[2])) return;
+      const v = store.get(k, "");
+      if (v.trim()) items.push({ k, id: m[2], v });
+    });
+    if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+    items.sort((a, b) => (a.id < b.id ? -1 : 1));
+    const heading = notesReadOnly
+      ? `<p class="box-sub">Is surah ki notes (sirf parhne ke liye)</p>
+         <p class="lesson-hint">Sawaal abhi pehchaane nahi ja sake, is liye notes yahan sirf parhne aur copy karne ke liye dikhayi gayi hain. Kuch delete ya tabdeel nahi hoga.</p>`
+      : `<p class="box-sub">Unmatched notes</p>
+         <p class="lesson-hint">Ye notes kisi maujooda sawaal se match nahi hotin (sawaal hata diya gaya, doosre tab ya purane app version ki edit, ya import se pehle ka text). Ye mehfooz hain; copy kar ke kahin aur rakh sakte hain.</p>`;
+    box.innerHTML = heading + items.map((x) => {
+      const base = x.id.split("~")[0], tag = (x.id.split("~")[1] || "").slice(0, 3);
+      const e = entryById(base);
+      const label = tag === "old" ? `Purane app version mein ki gayi edit (${base})`
+        : tag === "tab" ? `Doosre tab / window mein ki gayi edit (${base})`
+        : tag === "pre" ? `Import se pehle wala text (${base})`
+        : /^pos-\d+$/.test(base) ? `Purane backup ki note (position ${base.slice(4)}) — kisi sawaal se match nahi`
+        : e && e.s === "r" ? `Hataya gaya sawaal: ${e.t}`
+        : e && notesReadOnly ? `Sawaal ${base} (abhi read-only)` : `Note ID: ${x.id}`;
+      return `<div class="unmatched-item">
+          <p class="unmatched-q">${esc(label)}</p>
+          <div class="unmatched-text">${esc(x.v)}</div>
+          <div class="unmatched-actions no-print">
+            <button class="btn btn-sm" type="button" data-um-copy="${esc(x.k)}">Copy</button>
+            ${isDeletable(x.k) ? `<button class="btn btn-sm" type="button" data-um-del="${esc(x.k)}">Delete…</button>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    box.hidden = false;
+  }
+
+  // Another tab or window changed a note of the Surah on screen.
+  window.addEventListener("storage", (ev) => {
+    if (!ev.key || legacyMode || current === null) return;
+    const m2 = ev.key.match(NOTE2_RE), ml = ev.key.match(LEGACY_NOTE_RE);
+    if (!m2 && !ml) return;
+    const s = Number((m2 || ml)[1]);
+    if (s !== current) return;
+    let id = m2 ? m2[2] : null;
+    if (ml) {
+      const e = entryByPos(s, Number(ml[2]));
+      if (!e) return;
+      id = e.i;
+      const mirror = readMirror();
+      const r = reconcileKey(ev.key, mirror); // older app wrote the positional key: adopt it or keep both
+      store.set(KEY.mirror, JSON.stringify(mirror));
+      if (!r) return;
+    }
+    const box = liveBoxes.get(id);
+    if (box && box.t.value === box.base) {        // no unsaved typing here: show the newer text
+      const v = store.get(KEY.note2(s, id), "");
+      box.t.value = v; box.base = v; box.printEl.textContent = v;
+      autoSize(box.t);
+    }                                              // unsaved typing here: the other text is kept as "~tab" on save
+    renderUnmatched(s);
+    renderSidebar();
+  });
 
   function syncDoneButton() {
     const btn = el.page.querySelector("[data-done-btn]");
@@ -627,7 +1033,7 @@
   }
 
   /* ---------- Export / Import (JSON backup) ---------- */
-  function collectBackup() {
+  function collectLegacyBackup() {
     flushNotes();
     const notes = {};
     store.keys().forEach((k) => {
@@ -646,11 +1052,84 @@
     };
   }
 
-  async function exportNotes() {
+  // Version 3: notes by permanent ID ("<surah>:<id>"). The new app tag makes older app versions refuse
+  // the whole file (no partial import, no note under the wrong question).
+  function collectBackup() {
+    if (legacyMode) return collectLegacyBackup();
+    flushNotes();
+    const notes = {};
+    store.keys().forEach((k) => {
+      const m = k && k.match(NOTE2_RE);
+      if (!m) return;
+      const v = store.get(k, "");
+      if (v.trim()) notes[`${m[1]}:${m[2]}`] = v;
+    });
+    return {
+      app: "quran-journal",
+      version: 3,
+      exportedAt: new Date().toISOString(),
+      completed: [...completed].sort((a, b) => a - b),
+      bookmarks: [...bookmarks].sort(byRef),
+      notes
+    };
+  }
+
+  // Explicit v2 file for an older app version: notes at their frozen positions only; everything left out is listed first.
+  function exportLegacy() {
+    if (legacyMode) { exportNotes(); return; }
+    flushNotes();
+    const notes = {}, skipped = [];
+    store.keys().forEach((k) => {
+      const m = k && k.match(NOTE2_RE);
+      if (!m) return;
+      const v = store.get(k, "");
+      if (!v.trim()) return;
+      const e = m[2].includes("~") ? null : entryById(m[2]);
+      if (e && Number.isInteger(e.p)) notes[`note:${Number(m[1])}:${e.p}`] = v;
+      else skipped.push(`Surah ${m[1]} (${m[2]})`);
+    });
+    let bms = [...bookmarks].sort(byRef), done = [...completed].sort((a, b) => a - b);
+    // What each older build can show (checked against the backups): from 25 Nov 2026 evening all 114 surahs;
+    // 24 Nov afternoon – 25 Nov morning Surah 21–114; earlier builds Surah 78–114 and bookmarks up to ayat 99.
+    const tier = window.prompt(
+      "Purane app ke liye export (v2 format). Purana app kis waqt ka hai?\n\n" +
+      "1 = 25 Nov 2026 shaam ya baad ka (sab 114 surahs)\n" +
+      "2 = 24 Nov 2026 dopahar se 25 Nov subah tak (sirf Surah 21–114)\n" +
+      "3 = 24 Nov 2026 dopahar se pehle (sirf Surah 78–114, bookmarks ayat 99 tak)\n\n" +
+      "Yaqeen na ho to 3 likhein (sab se mehfooz). 1, 2 ya 3 likhein:", "3");
+    if (tier === null) return;
+    if (!["1", "2", "3"].includes(String(tier).trim())) { toast("Sirf 1, 2 ya 3 likhein — export nahi hua"); return; }
+    const minSurah = { 1: 1, 2: 21, 3: 78 }[String(tier).trim()], maxAyah = String(tier).trim() === "3" ? 99 : 999;
+    const sample = (arr) => arr.slice(0, 6).join(", ") + (arr.length > 6 ? ` … (+${arr.length - 6})` : "");
+    const lowNotes = Object.keys(notes).filter((k) => Number(k.split(":")[1]) < minSurah);
+    if (lowNotes.length) {
+      skipped.push(`${lowNotes.length} notes — Surah ${[...new Set(lowNotes.map((k) => k.split(":")[1]))].join(", ")} (us app mein ye surahs nahi thin)`);
+      lowNotes.forEach((k) => delete notes[k]);
+    }
+    const bLow = bms.filter((r) => Number(r.split(":")[0]) < minSurah);
+    const bHigh = bms.filter((r) => Number(r.split(":")[0]) >= minSurah && Number(r.split(":")[1]) > maxAyah);
+    if (bLow.length) skipped.push(`${bLow.length} bookmarks un surahs mein jo us app mein nahi thin: ${sample(bLow)}`);
+    if (bHigh.length) skipped.push(`${bHigh.length} bookmarks ayat ${maxAyah} se oopar (us app mein save nahi hote): ${sample(bHigh)}`);
+    bms = bms.filter((r) => !bLow.includes(r) && !bHigh.includes(r));
+    const dLow = done.filter((n) => n < minSurah);
+    if (dLow.length) skipped.push(`Completed surahs jo us app mein nahi thin: ${sample(dLow)}`);
+    done = done.filter((n) => n >= minSurah);
+    const msg = `${Object.keys(notes).length} notes, ${bms.length} bookmarks aur ${done.length} completed surahs is file mein honge.` +
+      (skipped.length ? `\n\nShamil NAHI honge (purana app inhein sahi jagah nahi dikha sakta):\n- ${skipped.slice(0, 12).join("\n- ")}${skipped.length > 12 ? `\n… aur ${skipped.length - 12}` : ""}` : "") +
+      "\n\nYe sab is device par waise hi mehfooz rahenge. File banayein?";
+    if (!window.confirm(msg)) return;
+    const backup = { app: "juz-amma-journal", version: 2, exportedAt: new Date().toISOString(), completed: done, bookmarks: bms, notes };
+    deliverBackup(backup, `juz-amma-notes-v2-${new Date().toISOString().slice(0, 10)}.json`);
+  }
+
+  function exportNotes() {
     const backup = collectBackup();
+    const prefix = backup.app === "quran-journal" ? "quran-journal-notes" : "juz-amma-notes";
+    deliverBackup(backup, `${prefix}-${new Date().toISOString().slice(0, 10)}.json`);
+  }
+
+  async function deliverBackup(backup, filename) {
     const json = JSON.stringify(backup, null, 2);
-    const date = new Date().toISOString().slice(0, 10);
-    const filename = `juz-amma-notes-${date}.json`;
     const blob = new Blob([json], { type: "application/json" });
     const count = Object.keys(backup.notes).length;
 
@@ -681,20 +1160,38 @@
   }
 
   function validateBackup(obj) {
-    if (!obj || typeof obj !== "object" || obj.app !== "juz-amma-journal") return null;
-    const notes = {};
-    if (obj.notes && typeof obj.notes === "object") {
-      Object.keys(obj.notes).forEach((k) => {
-        const full = PREFIX + k;
-        if (NOTE_KEY_RE.test(full) && typeof obj.notes[k] === "string") notes[full] = obj.notes[k];
-      });
-    }
+    if (!obj || typeof obj !== "object") return null;
     const valid = new Set(SURAH_LIST.map((s) => s.number));
+    const notes = {};
+    let unmatched = 0, rejected = 0;
+    const src = obj.notes && typeof obj.notes === "object" && !Array.isArray(obj.notes) ? obj.notes : {};
+    if (obj.app === "juz-amma-journal") {
+      // v1/v2: positional keys "note:<surah>:<pos>" — positions are the frozen pre-ID positions
+      Object.keys(src).forEach((k) => {
+        const m = (PREFIX + k).match(LEGACY_NOTE_RE);
+        if (!m || !valid.has(Number(m[1])) || typeof src[k] !== "string") { rejected++; return; }
+        if (legacyMode) { notes[PREFIX + k] = src[k]; return; }
+        const s = Number(m[1]), e = entryByPos(s, Number(m[2]));
+        if (e) notes[KEY.note2(s, e.i)] = src[k];
+        else { notes[KEY.note2(s, `pos-${m[2]}`)] = src[k]; unmatched++; }
+      });
+    } else if (obj.app === "quran-journal" && obj.version === 3) {
+      if (legacyMode) return { error: "v3" };
+      Object.keys(src).forEach((k) => {
+        const m = k.match(/^(\d{1,3}):([0-9a-z][0-9a-z~-]{0,39})$/);
+        if (!m || !valid.has(Number(m[1])) || typeof src[k] !== "string") { rejected++; return; }
+        const prefix = m[2].split("~")[0].match(/^(\d{3})-/);
+        if (prefix && Number(prefix[1]) !== Number(m[1])) { rejected++; return; } // an ID always belongs to its own Surah
+        notes[KEY.note2(Number(m[1]), m[2])] = src[k];
+        const e = entryById(m[2]);
+        if (!e || e.s !== "a") unmatched++;
+      });
+    } else return null;
     const done = Array.isArray(obj.completed) ? obj.completed.filter((n) => valid.has(n)) : [];
     const bms = Array.isArray(obj.bookmarks)
       ? obj.bookmarks.filter((r) => typeof r === "string" && BOOKMARK_RE.test(r) && valid.has(Number(r.split(":")[0])))
       : [];
-    return { notes, done, bms };
+    return { notes, done, bms, unmatched, rejected };
   }
 
   function importNotes(file) {
@@ -707,7 +1204,8 @@
       catch (e) { toast("Ye JSON file sahi nahi hai."); return; }
 
       const data = validateBackup(parsed);
-      if (!data) { toast("Ye Juz Amma Journal ka backup nahi lagta."); return; }
+      if (!data) { toast("Ye Quran Journal ka backup nahi lagta."); return; }
+      if (data.error === "v3") { toast("Ye v3 backup hai; notes migration mukammal hone tak import nahi ho sakta."); return; }
 
       flushNotes();
       const keys = Object.keys(data.notes);
@@ -719,11 +1217,23 @@
       const msg =
         `${keys.length} notes, ${data.bms.length} bookmarks aur ${data.done.length} completed surahs import honge.` +
         (conflicts ? `\n\n${conflicts} notes is device par pehle se alag likhe hue hain — wo backup wale se badal jayenge.` : "") +
+        (data.unmatched ? `\n\n${data.unmatched} notes kisi maujooda sawaal se match nahi hotin — wo "Unmatched notes" mein dikhengi.` : "") +
+        (data.rejected ? `\n\n${data.rejected} notes ghalat format, ghalat surah ya doosri surah ki ID ki wajah se import NAHI hongi.` : "") +
+        (conflicts && !legacyMode ? `\n\nJo text badla jayega wo "Unmatched notes" mein (import se pehle wala text) mehfooz rahega.` : "") +
         `\n\nIs device ki baqi notes waise hi rahengi. Continue karein?`;
       if (!window.confirm(msg)) return;
 
       let failed = 0;
-      keys.forEach((k) => { if (!store.set(k, data.notes[k])) failed++; });
+      keys.forEach((k) => {
+        const m = k.match(NOTE2_RE);
+        let ok;
+        if (m) {
+          const s = Number(m[1]), cur = store.get(k, "");
+          if (cur.trim() && cur !== data.notes[k] && !keepCopy(s, m[2].split("~")[0], "prev", cur)) { failed++; return; }
+          ok = !m[2].includes("~") && entryById(m[2]) ? writeNote(s, m[2], data.notes[k]) : store.set(k, data.notes[k]);
+        } else ok = store.set(k, data.notes[k]); // legacy mode: positional keys, as before
+        if (!ok) failed++;
+      });
       data.done.forEach((n) => completed.add(n));
       data.bms.forEach((r) => bookmarks.add(r));
       setCompleted(completed);
@@ -750,7 +1260,7 @@
 
   /* ---------- Routing: #/surah/114 or #/surah/114/3 ---------- */
   function parseHash() {
-    const m = location.hash.match(/^#\/surah\/(\d{2,3})(?:\/(\d{1,3}))?/);
+    const m = location.hash.match(/^#\/surah\/(\d{1,3})(?:\/(\d{1,3}))?/);
     if (!m) return null;
     const num = Number(m[1]);
     if (!SURAH_LIST.some((s) => s.number === num)) return null;
@@ -791,7 +1301,16 @@
       return;
     }
     const b = e.target.closest("[data-bookmark]");
-    if (b) toggleBookmark(b.dataset.bookmark, b);
+    if (b) { toggleBookmark(b.dataset.bookmark, b); return; }
+    const umc = e.target.closest("[data-um-copy]");
+    if (umc) { const ok = await copyText(store.get(umc.dataset.umCopy, "")); toast(ok ? "Note copy ho gayi" : "Copy nahi ho saka"); return; }
+    const umd = e.target.closest("[data-um-del]");
+    if (umd && isDeletable(umd.dataset.umDel) && window.confirm("Ye unmatched note hamesha ke liye delete ho jayegi (purane app version mein bhi wapas nahi aayegi). Pehle copy ya Export kar lein. Delete karein?")) {
+      const ok = deleteUnmatched(umd.dataset.umDel);
+      if (current !== null) renderUnmatched(current);
+      renderSidebar();
+      toast(ok ? "Note delete ho gayi" : "Delete nahi ho saki");
+    }
   });
 
   el.search.addEventListener("input", renderSidebar);
@@ -808,6 +1327,8 @@
   el.scrim.addEventListener("click", () => openNav(false));
   el.printTop.addEventListener("click", () => { flushNotes(); window.print(); });
   el.exportBtn.addEventListener("click", exportNotes);
+  const exportLegacyBtn = $("#exportLegacyBtn");
+  if (exportLegacyBtn) exportLegacyBtn.addEventListener("click", exportLegacy);
   el.importBtn.addEventListener("click", () => el.importFile.click());
   el.importFile.addEventListener("change", () => {
     importNotes(el.importFile.files[0]);
@@ -836,6 +1357,8 @@
 
   /* ---------- Init ---------- */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (!migration.done) toast(`Notes migration ruk gayi (${migration.why}). Purana tareeqa jaari hai — data mehfooz hai.`);
+  else if (reconcile.adopted || reconcile.keptBoth) toast(`Purane app version ki ${reconcile.adopted + reconcile.keptBoth} edits shamil ki gayin.`);
   renderProgress();
   renderFilters();
   const start = parseHash();
