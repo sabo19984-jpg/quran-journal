@@ -1367,4 +1367,24 @@
     const last = Number(store.get(KEY.last, ""));
     go(SURAH_LIST.some((s) => s.number === last) ? last : 114);
   }
+
+  /* ---------- Offline support (service worker, sw.js) ---------- */
+  // Registered after the page has loaded, so it never competes with the first render.
+  // Browsers without service workers, plain http and file:// simply run without it.
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then((reg) => {
+        // A new version installs in the background and waits; it takes over only
+        // after every open copy of the app is closed, so notes are never interrupted.
+        const notify = () => toast("Naya version download ho gaya. App band karke dobara kholne par lagu hoga.");
+        if (reg.waiting && navigator.serviceWorker.controller) notify();
+        reg.addEventListener("updatefound", () => {
+          const w = reg.installing;
+          if (w) w.addEventListener("statechange", () => {
+            if (w.state === "installed" && navigator.serviceWorker.controller) notify();
+          });
+        });
+      }).catch(() => { /* offline support unavailable; the app works exactly as before */ });
+    });
+  }
 })();
