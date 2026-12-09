@@ -10,7 +10,7 @@
    ========================================================= */
 "use strict";
 
-const SHELL_VERSION = "2026-12-09.1";
+const SHELL_VERSION = "2026-12-09.2";
 const SURAH_VERSION = "2026-12-09.1";
 
 // Origin-wide cache names: GitHub Pages serves every repository of an
@@ -22,7 +22,7 @@ const SURAH_CACHE = PREFIX + "surahs-" + SURAH_VERSION;
 // Paths are relative to this file, so the app works at a domain root
 // or under a sub-path such as /quran-journal/.
 const SHELL_FILES = [
-  "index.html",
+  "./",
   "styles.css",
   "quran-arabic.js",
   "quran-arabic-21-77.js",
@@ -39,7 +39,7 @@ const SHELL_FILES = [
 
 const BASE = new URL("./", self.location.href);
 const SHELL_URLS = SHELL_FILES.map((p) => new URL(p, BASE).href);
-const INDEX_URL = new URL("index.html", BASE).href;
+const INDEX_URL = BASE.href;
 const SURAH_PATH = /^surahs\/\d{3}\.js$/;
 
 // A response is stored only if it is a complete, successful, same-origin answer.
