@@ -547,18 +547,21 @@
       </div>`;
   }
 
-  function heroCard(meta, data) {
-    const revelation = data && data.revelationNote ? data.revelationNote : meta.revelation;
-    const st = statusOf(meta.number);
-    const bms = [...bookmarks].filter((r) => r.startsWith(meta.number + ":")).map((r) => Number(r.split(":")[1]));
-
-    const refs = data && data.references && data.references.length ? `
+  // Hawale (References): shown once, as the last item of a loaded surah's content (see fullContent).
+  function refsBlock(data) {
+    return data && data.references && data.references.length ? `
       <details class="refs" open>
         <summary>${ICON.book} Hawale (References)</summary>
         <ul class="refs-list">${data.references.map((r) => `
           <li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)}</a>` : esc(r.label)}${r.note ? ` <span class="ref-note">— ${esc(r.note)}</span>` : ""}</li>`).join("")}
         </ul>
       </details>` : "";
+  }
+
+  function heroCard(meta, data) {
+    const revelation = data && data.revelationNote ? data.revelationNote : meta.revelation;
+    const st = statusOf(meta.number);
+    const bms = [...bookmarks].filter((r) => r.startsWith(meta.number + ":")).map((r) => Number(r.split(":")[1]));
 
     return `
       <section class="card hero" aria-labelledby="surahTitle">
@@ -605,7 +608,6 @@
             <p class="context-note">${esc(revelation)}</p>
             <ul class="bullets">${data.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
           </div>
-          ${refs}
         ` : ""}
       </section>`;
   }
@@ -754,7 +756,8 @@
           <div class="save-status" id="saveStatus" aria-live="polite">Auto-save on</div>
         </section>
       </div>
-      </div>`;
+      </div>
+      ${refsBlock(data)}`;
   }
 
   function loadingCard() {

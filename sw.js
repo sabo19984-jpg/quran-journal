@@ -10,7 +10,7 @@
    ========================================================= */
 "use strict";
 
-const SHELL_VERSION = "2026-12-09.2";
+const SHELL_VERSION = "2026-12-09.3";
 const SURAH_VERSION = "2026-12-09.1";
 
 // Origin-wide cache names: GitHub Pages serves every repository of an
