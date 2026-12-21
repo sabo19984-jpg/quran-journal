@@ -53,7 +53,7 @@ registerSurah(55, {
       tafsir: [
         "Ayaat 14–16 — Dahhak ki riwayat mein Ibn Abbas, aur 'Ikrimah, Mujahid, Hasan, Ibn Zaid: jinn aag ki lapat ke sire se paida kiye gaye; Al-'Awfi ki riwayat mein Ibn Abbas: aag ke behtareen hisse, be-dhuen ki lapat se (Ibn Kathir). Musnad Ahmad (aur Muslim) mein 'Aisha (ra) (Ibn Kathir ke hawale se): \"farishte noor se paida kiye gaye, jinn aag ki lapat se, aur Adam us se jo tumhein bataya gaya.\" [sunnah.com: Sahih Muslim 2996]",
         "Ayaat 17–18 — Ibn Kathir: garmi aur sardi ke tulu' aur ghuroob ki do do jagahein (Quran 70:40) — is ikhtilaf mein insaanon aur jinnon ke liye faide hain.",
-        "Ayaat 19–23 — Ibn Abbas: \"maraja\" — chhod diya; Ibn Zaid: un ke darmiyan aad rakh di jo unhein milne nahi deti; do samundar — meetha (dariyaon ka) aur khaara paani (Quran 25:53 — Surah Al-Furqan mein tafseel). Moti aur marjaan. Ghaur (reflection): ek doosre se mil kar bhi apni pehchaan qaim rakhne wale paani — Allah ki qudrat.",
+        "Ayaat 19–23 (Ibn Kathir; Salaf ke aqwaal un ke zariye) — Ibn Abbas: \"maraja\" — chhod diya; Ibn Zaid: un ke darmiyan aad rakh di jo unhein milne nahi deti; do samundar — meetha (dariyaon ka) aur khaara paani (Quran 25:53 — Surah Al-Furqan mein tafseel). Moti aur marjaan. Ghaur (reflection): ek doosre se mil kar bhi apni pehchaan qaim rakhne wale paani — Allah ki qudrat.",
         "Ayaat 24–25 — ayat ke alfaaz se: samundar mein pahadon jaise jahaz — Allah ki milkiyat aur nemat."
       ]
     },

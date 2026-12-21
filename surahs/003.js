@@ -399,7 +399,7 @@ registerSurah(3, {
       ],
       tafsir: [
         "Ayat 118 (Ibn Kathir): Allah ne momineen ko munafiqeen aur ghair-muslimon ko aisa raazdaar mushir banaane se roka jo Musalmaanon ke raaz dushmanon tak pahunchaayein. Abu Sa'eed Khudri (ra): \"Allah ne jo bhi Nabi bheja ya jo bhi khalifa banaaya, us ke do tarah ke qareebi (mushir) hote hain — ek neki ka mashwara deta hai, doosra buraai ka; aur bachta wahi hai jise Allah bachaaye\" [sunnah.com: Sahih al-Bukhari 7198]. Ibn Abi Hatim ki riwayat (Ibn Kathir ne naql ki): 'Umar (ra) se Heerah ke ek Isaai kaatib ko muqarrar karne ka kaha gaya to farmaya: phir to main Musalmaanon ke siwa raazdaar bana loonga.",
-        "Ayat 119 — \"anaamil\" (Qatadah): ungliyon ke sire — ghusse ki shiddat mein chabaana.",
+        "Ayat 119 — \"anaamil\" (Qatadah, Ibn Kathir ke zariye): ungliyon ke sire — ghusse ki shiddat mein chabaana.",
         "Ayat 120 (Ibn Kathir): Musalmaanon ko fatah, khushhaali ya taadaad mein izafa mile to munafiqeen ko bura lagta hai, aur jab mushkil aaye — jaise Uhud mein — to khush hote hain. Ilaaj: sabr, taqwa aur Allah par bharosa. Ibn Kathir yahan se Uhud ka qissa shuru karte hain.",
         "Amali sabaq (istinbaat): ijtima'i raaz aur maslehat har kisi ke saamne nahi — magar ye hukm adl aur husn-e-sulook ke manaafi nahi (60:8)."
       ]
@@ -711,12 +711,12 @@ registerSurah(3, {
     { word: "الْإِسْلَامُ", transliteration: "Al-Islam", root: "س ل م", meaning: "Allah ke aage farmabardaari — Allah ke haan deen (ayat 19)" },
     { word: "نَبْتَهِلْ", transliteration: "Nabtahil", root: "ب ه ل", meaning: "Hum gidgida kar dua karein (jhoote par la'nat) — Mubahalah (ayat 61)" },
     { word: "سَوَاءٍ", transliteration: "Sawa'", root: "س و ي", meaning: "Barabar, mushtarik aur insaaf wali (baat) (ayat 64)" },
-    { word: "رَبَّانِيِّينَ", transliteration: "Rabbaniyyeen", root: "ر ب ب", meaning: "Allah wale — hikmat, ilm aur burdbaari wale (ayat 79; Ibn Abbas)" },
+    { word: "رَبَّانِيِّينَ", transliteration: "Rabbaniyyeen", root: "ر ب ب", meaning: "Allah wale — hikmat, ilm aur burdbaari wale (ayat 79; Ibn Abbas waghaira, Ibn Kathir ke zariye)" },
     { word: "بِبَكَّةَ", transliteration: "Bi-Bakkah", root: "ب ك ك", meaning: "Bakkah (Makkah) mein (ayat 96)" },
     { word: "بِحَبْلِ", transliteration: "Bi-Habli", root: "ح ب ل", meaning: "Rassi (se) — Allah ki rassi (ayat 103)" },
     { word: "بِطَانَةً", transliteration: "Bitaanah", root: "ب ط ن", meaning: "Andaroni raazdaar mushir (ayat 118)" },
     { word: "رِبِّيُّونَ", transliteration: "Ribbiyyoon", root: "ر ب ب", meaning: "Bade giroh / Allah wale ulama (ayat 146; aqwaal Ibn Kathir mein)" },
-    { word: "فَشِلْتُمْ", transliteration: "Fashiltum", root: "ف ش ل", meaning: "Tum ne himmat haar di (ayat 152; Ibn Abbas)" },
+    { word: "فَشِلْتُمْ", transliteration: "Fashiltum", root: "ف ش ل", meaning: "Tum ne himmat haar di (ayat 152; Ibn Abbas, Ibn Kathir ke zariye)" },
     { word: "يَغُلَّ", transliteration: "Yaghull", root: "غ ل ل", meaning: "Khayaanat kare — khaas kar maal-e-ghaneemat mein (ayat 161)" },
     { word: "حَسْبُنَا", transliteration: "Hasbuna", root: "ح س ب", meaning: "Hamein kaafi hai (ayat 173)" },
     { word: "وَرَابِطُوا", transliteration: "Wa raabitoo", root: "ر ب ط", meaning: "Aur jame raho — sarhad par pehra / namaz ke baad namaz ka intezaar (ayat 200)" }

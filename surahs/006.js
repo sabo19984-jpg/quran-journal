@@ -383,7 +383,7 @@ registerSurah(6, {
       ],
       tafsir: [
         "Ayat 109 (Ibn Kathir): ye mutaalaba hidayat ki talab mein nahi, hat-dharmi mein tha. \"Tumhein kya khabar\" — Mujahid: khitaab mushrikeen se; doosra qaul: momineen se jo un ke imaan ke khwahishmand the (7:12; 21:95 ki tarah \"laa\" ka istemaal).",
-        "Ayat 110 (Ibn Kathir): Ibn Abbas ('Awfi se): jab unhon ne Allah ki utaari hui baat ko radd kiya to un ke dil kisi baat par na thehre; Mujahid: hum unhein imaan se rok dete hain jaise pehli baar roka; Ibn Abbas ('Ali bin Abi Talhah se): Allah bandon ki baat aur amal ko pehle se jaanta hai — agar lautaaye bhi jaayein to hidayat qubool na karenge (6:28; 39:56–58).",
+        "Ayat 110 (Ibn Kathir): Ibn Abbas ('Awfi se): jab unhon ne Allah ki utaari hui baat ko radd kiya to un ke dil kisi baat par na thehre; Mujahid: hum unhein imaan se rok dete hain jaise pehli baar roka; 'Ali bin Abi Talhah ki riwayat mein Ibn Abbas ka qaul: Allah bandon ki baat aur amal ko pehle se jaanta hai — agar lautaaye bhi jaayein to hidayat qubool na karenge (6:28; 39:56–58).",
         "Amali sabaq (istinbaat): pehli baar haq ko thukraana agli baar ke liye dil ko sakht kar deta hai — pehli dastak par hi darwaaza kholna."
       ]
     },

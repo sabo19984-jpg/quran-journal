@@ -21,7 +21,7 @@ registerSurah(87, {
       tafsir: [
         "\"Sabbih\" — lughavi maani: Allah ko har kami se paak qaraar dena aur us ki badai bayan karna (lughavi wazahat). Ibn Kathir: Musnad Ahmad mein Ibn Abbas (ra) se hai ke Nabi ﷺ ye ayat padh kar \"Subhana Rabbiyal-A'la\" kehte the (Ibn Kathir ne darja bayan nahi kiya).",
         "Chaar kaam (Ibn Kathir): \"khalaqa fa-sawwa\" — har makhlooq ko behtareen shakal di; \"qaddara fa-hada\" — andaaza muqarrar kiya aur makhlooq ko us ki taraf raah dikhayi (Quran 20:50). Mujahid: insaan ko bad-bakhti aur nek-bakhti ki raah dikhayi, aur maweshi ko charagaah ki. Ibn Kathir yahan Sahih Muslim ki hadees laate hain ke Allah ne aasman-o-zameen se pachaas hazaar saal pehle taqdeerein likh deen.",
-        "\"Ghutha-an ahwa\" — Ibn Abbas: sookha aur badla hua (Mujahid, Qatadah, Ibn Zayd bhi). Ghaur (reflection): hariyali ka ugna aur phir sookh jana duniya ki zindagi ki misaal hai."
+        "\"Ghutha-an ahwa\" — Ibn Abbas: sookha aur badla hua (Mujahid, Qatadah, Ibn Zayd bhi; Ibn Kathir ke zariye). Ghaur (reflection): hariyali ka ugna aur phir sookh jana duniya ki zindagi ki misaal hai."
       ]
     },
     {

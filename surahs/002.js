@@ -66,11 +66,11 @@ registerSurah(2, {
         "Nifaq ki ibtida (Ibn Kathir): Makkah mein nifaq nahi tha; Madinah mein Badr ki fatah ke baad jab Islam ko quwwat mili to 'Abdullah bin Ubayy bin Salool aur us jaise logon ne zaahir mein Islam ikhtiyar kiya — isi liye ye aayaat Madani hain.",
         "Amal ke nifaq ki nishaniyan: \"jis mein chaar khaslatein hon wo khaalis munafiq hai, aur jis mein ek ho us mein nifaq ki ek khaslat hai jab tak use chhod na de: amaanat di jaye to khayaanat kare, baat kare to jhoot bole, ahd kare to tod de, aur jhagde to gaali galoch kare\" ('Abdullah bin 'Amr (ra)) [sunnah.com: Sahih al-Bukhari 34].",
         "\"Dilon mein bimaari\" — Ibn Abbas, Ibn Mas'ood aur kai Sahaba (Suddi ke hawale se, Ibn Kathir): shak; Mujahid, 'Ikrimah, Hasan Basri, Qatadah ne bhi yahi kaha. 'Abdur-Rahman bin Zaid: deen mein bimaari, na ke jism mein.",
-        "\"Fasaad\" (Ibn Abbas aur Ibn Mas'ood, Suddi ke hawale se): kufr aur nafarmaani. Abul-'Aaliyah: zameen mein Allah ki nafarmaani hi fasaad hai.",
+        "Ayaat 11–12 (Ibn Kathir ke zariye) — \"Fasaad\" (Ibn Abbas aur Ibn Mas'ood, Suddi ke hawale se): kufr aur nafarmaani. Abul-'Aaliyah: zameen mein Allah ki nafarmaani hi fasaad hai.",
         "\"Bewaqoof\" (Ibn Kathir): munafiqeen Sahaba ko bewaqoof kehte; Allah ne farmaya asl bewaqoof wahi hain — aur ye apni jahalat se bhi be-khabar hain, jo andhepan ki intehaa hai.",
         "\"Apne shaitanon\" (Ibn Kathir): un ke sardaar aur kufr ke sargana — insaanon mein bhi shayateen hote hain.",
         "\"Allah un se mazaaq karta hai\" (Ibn Kathir): un ke amal ka badla un hi ki jins se dena — ye Allah ki taraf se sazaa hai, na ke bewajah mazaaq.",
-        "Ayat 16 — Ibn Abbas aur Ibn Mas'ood (Suddi ke hawale se): unhon ne gumraahi apna li aur hidayat chhod di; Mujahid: imaan laaye phir kufr kiya; Qatadah: gumraahi ko hidayat par tarjeeh di.",
+        "Ayat 16 (Ibn Kathir ke zariye) — Ibn Abbas aur Ibn Mas'ood (Suddi ke hawale se): unhon ne gumraahi apna li aur hidayat chhod di; Mujahid: imaan laaye phir kufr kiya; Qatadah: gumraahi ko hidayat par tarjeeh di.",
         "Amali sabaq (istinbaat): apne andar amal ke nifaq ki nishaniyan (jhoot, wada-khilaafi, khayaanat) dhoondhein aur unhein chhodein."
       ]
     },
@@ -1007,7 +1007,7 @@ registerSurah(2, {
         "Ism-e-A'zam: Asma' bint Yazid (ra) ki riwayat mein Allah ka sab se azeem naam 2:163 aur Aal-e-Imran ke shuru mein bataya gaya (dekhiye ayat 163); Ibn Kathir ki naql ki gayi Abu Umamah ki riwayat mein Al-Baqarah, Aal-e-Imran aur Ta-Ha (\"Al-Hayyul-Qayyoom\") ka zikr hai (Ibn Marduwyah — Ibn Kathir ki naql).",
         "Ibn Kathir: Ayat-ul-Kursi mein das mukammal jumle hain — (1) Allah hi akela ma'bood; (2) \"Al-Hayy, Al-Qayyoom\" — hamesha zinda jise maut nahi, aur sab ko qaa'im rakhne wala; sab us ke mohtaaj aur wo kisi ka nahi (30:25); (3) na oongh na neend — us par koi kami ya ghaflat nahi aati; (4) aasmanon aur zameen ki har cheez usi ki milkiyat aur us ke bande (19:93–95); (5) us ki ijazat ke baghair koi sifarish nahi (53:26; 21:28); (6) wo maazi, haal aur mustaqbil sab jaanta hai; (7) koi us ke ilm ka ihaata nahi kar sakta magar jitna wo bataaye; (8) us ki Kursi aasmanon aur zameen par phaili hai; (9) un ki hifazat use nahi thakaati; (10) wo buland aur azmat wala hai.",
         "\"Na neend\" — Abu Musa (ra) ki hadees: \"Allah sota nahi aur sona us ki shaan ke laa'iq nahi; wo tarazu ko jhukaata aur uthaata hai; din ke aamaal raat se pehle aur raat ke aamaal din se pehle us ki taraf uthaaye jaate hain; us ka parda noor hai…\" [sunnah.com: Sahih Muslim 179a].",
-        "\"Al-Kursi\" — Ibn Abbas (Waki' ke hawale se, Ibn Kathir): Kursi qadmon ki jagah hai, aur 'Arsh ki azmat ka koi andaaza nahi kar sakta (Al-Hakim ne ise Ibn Abbas ka qaul sahih sanad se kaha — marfoo' nahi). Dahhak ki riwayat mein Ibn Abbas: saat aasman aur saat zameenein Kursi ke muqable mein sehra mein pade ek challe ki tarah hain (Ibn Kathir ki naql).",
+        "\"Al-Kursi\" — Ibn Abbas (Waki' ke hawale se, Ibn Kathir): Kursi qadmon ki jagah hai, aur 'Arsh ki azmat ka koi andaaza nahi kar sakta (Al-Hakim ne ise Ibn Abbas ka qaul sahih sanad se kaha — marfoo' nahi). Ibn Kathir (Arabic matn) Sa'eed bin Jubair ki riwayat se Ibn Abbas ka ek aur qaul bhi naql karte hain: Kursi se murad us (Allah) ka ilm hai. Dahhak ki riwayat mein Ibn Abbas: saat aasman aur saat zameenein Kursi ke muqable mein sehra mein pade ek challe ki tarah hain (Ibn Kathir ki naql).",
         "Amali sabaq (istinbaat): har farz namaz ke baad aur sone se pehle Ayat-ul-Kursi — aur us ke das jumlon par ghaur, taake Allah ki azmat dil mein baithe."
       ]
     },
@@ -1178,8 +1178,8 @@ registerSurah(2, {
   vocabulary: [
     { word: "الْمُتَّقِينَ", transliteration: "Al-Muttaqeen", root: "و ق ي", meaning: "Parhezgaar — Allah se dar kar bachne wale (ayat 2)" },
     { word: "الْغَيْبِ", transliteration: "Al-Ghaib", root: "غ ي ب", meaning: "Jo nazar se chhupa hai — Allah, farishte, Aakhirat waghaira (ayat 3)" },
-    { word: "خَتَمَ", transliteration: "Khatama", root: "خ ت م", meaning: "Mohar laga di (ayat 7; Suddi)" },
-    { word: "مَرَضٌ", transliteration: "Marad", root: "م ر ض", meaning: "Bimaari — yahan dil ka shak (ayat 10; Ibn Abbas)" },
+    { word: "خَتَمَ", transliteration: "Khatama", root: "خ ت م", meaning: "Mohar laga di (ayat 7; Suddi, Ibn Kathir ke zariye)" },
+    { word: "مَرَضٌ", transliteration: "Marad", root: "م ر ض", meaning: "Bimaari — yahan dil ka shak (ayat 10; Ibn Abbas aur doosre Sahaba, Ibn Kathir ke zariye)" },
     { word: "خَلِيفَةً", transliteration: "Khalifah", root: "خ ل ف", meaning: "Jaanasheen — nasl dar nasl aane wale (ayat 30; Ibn Kathir)" },
     { word: "حِطَّةٌ", transliteration: "Hittah", root: "ح ط ط", meaning: "Hamare bojh (gunah) utaar de (ayat 58)" },
     { word: "نَنسَخْ", transliteration: "Nansakh", root: "ن س خ", meaning: "Hum mansookh karte hain (ayat 106)" },
@@ -1189,7 +1189,7 @@ registerSurah(2, {
     { word: "الْأَهِلَّةِ", transliteration: "Al-Ahillah", root: "ه ل ل", meaning: "Naye chaand (ayat 189)" },
     { word: "قُرُوءٍ", transliteration: "Quroo'", root: "ق ر أ", meaning: "'Iddat ke daur — haiz ya tuhr (ayat 228; ulama ka ikhtilaf)" },
     { word: "الْقَيُّومُ", transliteration: "Al-Qayyoom", root: "ق و م", meaning: "Sab ko qaa'im rakhne wala (ayat 255)" },
-    { word: "كُرْسِيُّهُ", transliteration: "Kursiyyuhu", root: "ك ر س", meaning: "Us ki Kursi (ayat 255; Ibn Abbas: qadmon ki jagah)" },
+    { word: "كُرْسِيُّهُ", transliteration: "Kursiyyuhu", root: "ك ر س", meaning: "Us ki Kursi (ayat 255; is ke ma'ne mein Ibn Abbas se do riwayaat, Ibn Kathir ke zariye: ek mein \"qadmon ki jagah\", doosri mein \"us ka ilm\")" },
     { word: "الطَّاغُوتِ", transliteration: "At-Taghoot", root: "ط غ ي", meaning: "Allah ke siwa jis ki ibadat ya itaa'at sarkashi mein ki jaaye (ayat 256)" },
     { word: "الرِّبَا", transliteration: "Ar-Riba", root: "ر ب و", meaning: "Sood — qarz par muqarrar izafa (ayat 275)" }
   ],
@@ -1204,6 +1204,7 @@ registerSurah(2, {
   ],
   references: [
     { label: "Tafsir Ibn Kathir — Surah Al-Baqarah", url: "https://quran.com/2:1/tafsirs/en-tafisr-ibn-kathir", note: "Har tafseeri nukte ke saath hawala; English tarjume (quran.com, mukhtasar) se padhi gayi. Sahaba, Tabi'een, Ibn Jarir At-Tabari, Al-Qurtubi aur doosre mufassireen ke aqwaal Ibn Kathir ke zariye naql hain." },
+    { label: "Tafsir Ibn Kathir (Arabic) — Al-Baqarah 2:255", url: "https://quran.com/2:255/tafsirs/ar-tafsir-ibn-kathir", note: "Kursi ke bare mein Ibn Abbas ki dono riwayaat (sirf is nukte ke liye Arabic matn dekha gaya)" },
     { label: "Tafsir Ma'arif al-Qur'an (Mufti Muhammad Shafi') — Surah Al-Baqarah", url: "https://quran.com/2:1/tafsirs/en-tafsir-maarif-ul-quran", note: "Is surah ke nukton mein Ma'arif ka hawala nahi diya gaya; fiqhi masa'il ki tafseel ke liye mazeed mutala'a" },
     { label: "Quranic Arabic Corpus — Quran Dictionary", url: "https://corpus.quran.com/qurandictionary.jsp", note: "Roots ke liye" },
     { label: "Tarjuma ka muqabla", url: "https://quran.com/2", note: "Roman Urdu tarjuma is project ka hai, Sahih International (quran.com) se mila kar likha gaya" },

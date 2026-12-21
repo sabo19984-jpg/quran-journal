@@ -7,7 +7,7 @@ registerSurah(78, {
     "Ibn Kathir ke mutabiq surah ka aaghaz mushrikeen ke Qayamat ke bare mein sawalon ki tardeed (rejection) hai, kyunke wo is ke waqe hone ka inkar karte the. Ma'arif al-Qur'an: kuch mufassireen ki raaye mein un ka sawal sachchai jaan'ne ke liye nahi tha balki aadha mazaq aur aadha shak tha. (Kisi alag sabab-e-nuzool riwayat ka hawala in kitabon mein yahan nahi diya gaya.)",
     "\"An-Naba-il-'Azeem\" (badi khabar) se murad Qayamat ki khabar hai — Ibn Kathir: wo haibatnaak, chha jane wali khabar jis ka ye inkar karte the.",
     "Hazrat Ibn Abbas (ra) se riwayat hai ke Abu Bakr (ra) ne arz kiya: \"Ya Rasoolallah! Aap boodhe ho gaye.\" Aap ﷺ ne farmaya: \"Mujhe Hud, Al-Waqi'ah, Al-Mursalat, 'Amma Yatasaa-aloon aur Idhash-Shamsu Kuwwirat ne boodha kar diya.\" (Jami' at-Tirmidhi 3297 — Darussalam: Sahih)",
-    "Ye Juz Amma (30wein paare) ki pehli surah hai, aur paara isi ke pehle lafz \"'Amma\" se mash-hoor hai (aam ma'loomat)."
+    "Ye Juz Amma (30wein paare) ki pehli surah hai. Ye naam is ke pehle lafz \"'Amma\" se hai (hamari wazahat). Islam Q&A (153745) ke mutabiq paaron ke aise naam baad mein mash-hoor hue; ye Sahaba ya Tabi'een se manqool nahi."
   ],
   sections: [
     {
@@ -163,6 +163,7 @@ registerSurah(78, {
     { label: "Jami' at-Tirmidhi 3297 (Darussalam: Sahih)", url: "https://sunnah.com/tirmidhi:3297", note: "\"Mujhe Hud … 'Amma Yatasaa-aloon … ne boodha kar diya\"" },
     { label: "Tafsir Ibn Kathir — Surah An-Naba", url: "https://quran.com/78:1/tafsirs/en-tafisr-ibn-kathir", note: "Har nukte ke saath hawala diya gaya hai; English tarjume (quran.com) se padhi gayi. Pehle mufassireen ke aqwaal Ibn Kathir ke zariye naql hain. (Makki; badi khabar = Qayamat; janwaron ka mitti ho jana (ayat 40))" },
     { label: "Tafsir Ma'arif al-Qur'an (Mufti Muhammad Shafi') — Surah An-Naba", url: "https://quran.com/78:1/tafsirs/en-tafsir-maarif-ul-quran", note: "Jin nukton par \"Ma'arif al-Qur'an\" likha hai; English tarjume (quran.com) se padhi gayi" },
+    { label: "Islam Q&A 153745 — Paaron ke naam", url: "https://islamqa.info/ar/answers/153745", note: "Juz Amma jaise naam baad ke mash-hoor naam hain (Arabic fatwa; saanwi maakhaz, qatai tareekhi saboot nahi)" },
     { label: "Quranic Arabic Corpus — Quran Dictionary", url: "https://corpus.quran.com/qurandictionary.jsp", note: "Roots ke fe'l ke maani" },
     { label: "Tarjuma ka muqabla", url: "https://quran.com/78", note: "Roman Urdu tarjuma Sahih International (quran.com) se mila kar dekha gaya" },
     { label: "Ehtiyat", note: "Final audit (2026-11-24): Tafsir · Wazahat ke har nukte ke saath us ka darja likha gaya hai — kitab ka naam (Ibn Kathir / Ma'arif al-Qur'an), \"Lughavi nukta\", \"ayat ke alfaaz se\" ya \"hamari wazahat\", \"Ghaur (reflection)\" ya \"Amali sabaq (istinbaat)\". Jahan Ibn Kathir kisi pehle mufassir (jaise Ibn Jarir Tabari, Mujahid, Qatadah) ka qaul naql karte hain, wo Ibn Kathir ke zariye hai — asal kitab alag se nahi dekhi gayi. Jin riwayaat ka darja tafsir mein bayan nahi, unhein \"darja bayan nahi\" likha gaya hai. Tafsir quran.com par English tarjume se padhi gayi; Roman Urdu par kisi aalim ki nazar-e-saani abhi baqi hai." },

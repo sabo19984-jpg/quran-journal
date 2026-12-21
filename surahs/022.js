@@ -242,13 +242,13 @@ registerSurah(22, {
   vocabulary: [
     { word: "زَلْزَلَة", transliteration: "Zalzalah", root: "ز ل ز ل", meaning: "Zalzala, sakht jhatka (ayat 1)." },
     { word: "مُضْغَة", transliteration: "Mudghah", root: "م ض غ", meaning: "Gosht ki boti (ayat 5)." },
-    { word: "حَرْف", transliteration: "Harf", root: "ح ر ف", meaning: "Kinara (ayat 11) — Mujahid: shak." },
+    { word: "حَرْف", transliteration: "Harf", root: "ح ر ف", meaning: "Kinara (ayat 11) — Mujahid (Ibn Kathir ke zariye): shak." },
     { word: "شَعَائِر", transliteration: "Sha'a'ir", root: "ش ع ر", meaning: "Allah ki nishaniyan / ibadat ki alaamatein (ayat 32)." },
     { word: "مَنْسَك", transliteration: "Mansak", root: "ن س ك", meaning: "Ibadat / qurbani ka tareeqa (ayaat 34, 67)." },
     { word: "الْمُخْبِتِين", transliteration: "Al-Mukhbiteen", root: "خ ب ت", meaning: "Aajizi karne wale, mutmain dil wale (ayat 34)." },
     { word: "الْبُدْن", transliteration: "Al-Budn", root: "ب د ن", meaning: "Qurbani ke oont (aur gaaye) (ayat 36)." },
     { word: "صَوَامِع", transliteration: "Sawaami'", root: "ص م ع", meaning: "Khanqahein / raahibon ke ibadat khane (ayat 40)." },
-    { word: "حَرَج", transliteration: "Haraj", root: "ح ر ج", meaning: "Tangi, mushkil (ayat 78) — Ibn Abbas." }
+    { word: "حَرَج", transliteration: "Haraj", root: "ح ر ج", meaning: "Tangi, mushkil (ayat 78) — Ibn Abbas, Ibn Kathir ke zariye." }
   ],
   reflectionPrompts: [
     "Kya meri ibadat halaat par mabni hai — sab achcha ho to dil lagta hai aur mushkil aaye to kamzor? Is hafte main kaun sa ek amal har haal mein qaim rakhunga?",

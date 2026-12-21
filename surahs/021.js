@@ -300,8 +300,8 @@ registerSurah(21, {
     { word: "فَلَك", transliteration: "Falak", root: "ف ل ك", meaning: "Madaar, gardish ka raasta (ayat 33)." },
     { word: "فِتْنَة", transliteration: "Fitnah", root: "ف ت ن", meaning: "Aazmaish (ayat 35)." },
     { word: "جُذَاذًا", transliteration: "Judhaadha", root: "ج ذ ذ", meaning: "Tukde tukde (ayat 58)." },
-    { word: "نَافِلَةً", transliteration: "Naafilah", root: "ن ف ل", meaning: "Izafi tohfa (ayat 72) — Ibn Abbas: bete ka beta." },
-    { word: "حَصَبُ", transliteration: "Hasab", root: "ح ص ب", meaning: "Eendhan (ayat 98) — Ibn Abbas." },
+    { word: "نَافِلَةً", transliteration: "Naafilah", root: "ن ف ل", meaning: "Izafi tohfa (ayat 72) — Ibn Abbas (Ibn Kathir ke zariye): bete ka beta." },
+    { word: "حَصَبُ", transliteration: "Hasab", root: "ح ص ب", meaning: "Eendhan (ayat 98) — Ibn Abbas, Ibn Kathir ke zariye." },
     { word: "رَحْمَةً", transliteration: "Rahmah", root: "ر ح م", meaning: "Rehmat — \"rahmatan lil-'aalameen\" (ayat 107)." }
   ],
   reflectionPrompts: [

@@ -285,7 +285,7 @@ registerSurah(23, {
     { word: "الْفِرْدَوْس", transliteration: "Al-Firdaus", root: "ف ر د س", meaning: "Jannat ka buland darja (ayat 11)." },
     { word: "سُلَالَة", transliteration: "Sulaalah", root: "س ل ل", meaning: "Khulaasa, nichoda hua hissa (ayat 12)." },
     { word: "عَلَقَة", transliteration: "'Alaqah", root: "ع ل ق", meaning: "Jama hua / chipakne wala khoon (ayat 14)." },
-    { word: "طَرَائِق", transliteration: "Taraa'iq", root: "ط ر ق", meaning: "Raaste / tah ba tah (ayat 17) — Mujahid: saat aasman." },
+    { word: "طَرَائِق", transliteration: "Taraa'iq", root: "ط ر ق", meaning: "Raaste / tah ba tah (ayat 17) — Mujahid (Ibn Kathir ke zariye): saat aasman." },
     { word: "هَيْهَاتَ", transliteration: "Haihaat", root: "ه ي ه", meaning: "Bahut door ki baat! (ayat 36)." },
     { word: "وَجِلَة", transliteration: "Wajilah", root: "و ج ل", meaning: "Darte hue (dil) (ayat 60)." },
     { word: "بَرْزَخ", transliteration: "Barzakh", root: "ب ر ز خ", meaning: "Parda, darmiyani aalam (ayat 100)." },
