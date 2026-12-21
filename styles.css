@@ -1234,3 +1234,31 @@ button { font: inherit; color: inherit; }
 .unmatched-q { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: var(--text-soft); }
 .unmatched-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-body); }
 .unmatched-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+/* ---------- About page (#/about) and its sidebar link ---------- */
+.about-link { display: flex; align-items: center; min-height: 44px; margin-bottom: 8px; padding: 4px 10px; border-radius: var(--radius-sm); color: var(--accent-ink); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.about-link:hover { background: rgba(0, 0, 0, .035); }
+.about-link[aria-current="page"] { background: var(--accent-soft); }
+.about { padding: 32px; }
+.about h1 { margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
+.about h1:focus { outline: none; }
+.about-section { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); }
+.about h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.35; font-weight: 650; letter-spacing: -.005em; }
+.about h3 { margin: 18px 0 10px; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--text-soft); }
+.about p { margin: 0 0 14px; color: var(--text-body); }
+.about .bullets { margin-bottom: 14px; }
+.about-section > :last-child { margin-bottom: 0; }
+.about a { color: var(--accent-ink); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .about { padding: 22px 20px; }
+  .about h1 { font-size: 28px; }
+  .about h2 { font-size: 19px; }
+}
+@media print {
+  .about { padding: 0; border: 0; }
+  .about h1 { font-size: 22pt; }
+  .about h2 { font-size: 13pt; }
+  .about h3 { font-size: 11pt; }
+  .about h2, .about h3 { break-after: avoid; page-break-after: avoid; }
+  .about-section { margin-top: 5mm; padding-top: 4mm; }
+}

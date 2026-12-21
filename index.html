@@ -81,6 +81,7 @@
       </nav>
 
       <div class="sidebar-foot">
+        <a class="about-link" id="aboutLink" href="#/about">About, Sources &amp; Disclaimer</a>
         <div class="foot-label">Notes Backup (JSON)</div>
         <div class="foot-actions">
           <button class="btn btn-sm" id="exportBtn" type="button" title="Apni notes ki JSON file save karein">
@@ -104,6 +105,96 @@
       <div class="page" id="page"></div>
     </main>
   </div>
+
+  <!-- About page (#/about): shown by renderAbout() in app.js -->
+  <template id="aboutPage">
+    <article class="card about" aria-labelledby="aboutTitle">
+      <h1 id="aboutTitle" tabindex="-1">About Quran Journal</h1>
+      <section class="about-section" aria-labelledby="about-purpose">
+        <h2 id="about-purpose">Project purpose</h2>
+        <p>Quran Journal ek independent study project hai. Is mein tamaam 114 Surahs aur 30 Paron ka Arabic matn, Roman Urdu tarjuma, wazahati notes aur hawale ek jagah diye gaye hain.</p>
+        <p>Ye un logon ke liye hai jo Roman Urdu padhte hain aur qadam ba qadam seekhna chahte hain. Aap apni notes likh sakte hain, bookmarks laga sakte hain aur apni progress dekh sakte hain.</p>
+        <p>Ye sirf padhne aur seekhne mein madad ke liye hai. Ye ustaad, tafsir ki kitabon ya mustanad ulama ki jagah nahi leta.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-quran">
+        <h2 id="about-quran">Quran text and translation</h2>
+        <ul class="bullets">
+          <li><b>Quran ka matn:</b> Arabic matn Tanzil Project se liya gaya hai.</li>
+          <li><b>Tarjuma:</b> Roman Urdu tarjuma is project ke apne alfaaz mein hai. Ise Saheeh International ke tarjume se mila kar dekha gaya hai. Brackets mein diye gaye alfaaz matlab saaf karne ke liye badhaye gaye hain.</li>
+        </ul>
+        <p>Quran ka asal matn Arabic mein hai. Tarjuma uske ma'ani samjhane ki ek koshish hai.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-tafsir">
+        <h2 id="about-tafsir">Tafsir and explanatory notes</h2>
+        <p>Notes mein do tarah ki baatein hain.</p>
+        <h3>Tafsir ki kitabon se</h3>
+        <ul class="bullets">
+          <li>Asal maakhaz Tafsir Ibn Kathir hai, jo quran.com par mukhtasar English edition mein padhi gayi.</li>
+          <li>Kuch notes ke liye Ma'arif al-Qur'an bhi istemaal hui hai, ye bhi English mein. Bahut si Surahs mein ye sirf muqable ya mazeed mutala'e ke liye di gayi hai.</li>
+          <li>Kuch nukton ke liye Ibn Kathir ka Arabic matn bhi dekha gaya.</li>
+          <li>Pehle ke ulama ki baatein inhi kitabon ke zariye naql ki gayi hain, un ki apni kitabon se nahi.</li>
+        </ul>
+        <h3>Is project ke apne alfaaz</h3>
+        <ul class="bullets">
+          <li><i>Hamari wazahat</i> hamari apni tashreeh hai.</li>
+          <li><i>Ghaur</i> sochne aur ghaur karne ki baat hai.</li>
+          <li><i>Amali sabaq</i> amal ke liye ek sabaq hai.</li>
+        </ul>
+        <p>Ye hisse tafsir nahi hain, aur ye Quran ke alfaaz bhi nahi hain.</p>
+        <p>Personal Reflection mein aap jo likhte hain, wo aap ka apna hai. Wo aap ke browser mein save hota hai aur study material ka hissa nahi hai.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-hadith">
+        <h2 id="about-hadith">Hadith references and grading</h2>
+        <p>Jahan hadees kisi kitab ke naam ke saath di gayi hai, wahan aam taur par us ka number aur sunnah.com ka link bhi diya gaya hai.</p>
+        <p>Ye project khud kisi hadees ka darja tay nahi karta. Notes mein jo darja likha hai, wo us aalim ya maakhaz ka hai jis ka naam saath diya gaya hai, jaise al-Albani ya Darussalam.</p>
+        <p>Kuch riwayaat sirf tafsir ki kitab ke zariye naql ki gayi hain, ya un ka darja bayan nahi hua. Notes mein ye baat bata di gayi hai.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-labels">
+        <h2 id="about-labels">Verified and Draft labels</h2>
+        <p>Ye labels sirf batate hain ke is project mein kaam kahan tak pahuncha hai. Ye kisi aalim ki taraf se tasdeeq nahi hain.</p>
+        <ul class="bullets">
+          <li><b>Verified</b> ka matlab hai ke is project ne us Surah ke hawale check karne ka kaam poora kiya aur us ka record rakha. Jin hadeeson ke saath hadees ki kitab ka naam diya gaya hai, unhein sunnah.com par talaash kar ke dekha gaya. Tafseeri notes ke saath hawala diya gaya, ya unhein hamare apne alfaaz ke taur par alag bataya gaya. Tarjume ko Saheeh International se milaya gaya. Phir bhi ghalti reh sakti hai.</li>
+          <li><b>Draft</b> ka matlab hai ke notes likhi ja chuki hain, lekin un ke hawale abhi verify nahi hue.</li>
+        </ul>
+        <p><b>Jin Surahs par Verified likha hai, unhein kisi aalim ne manzoor nahi kiya hai.</b> Roman Urdu matn par kisi aalim ki nazar-e-saani abhi baqi hai.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-partial">
+        <h2 id="about-partial">Partial label</h2>
+        <p>Is label ka matlab abhi wazeh kiya ja raha hai. Is waqt kisi Surah par ye label nahi hai.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-ai">
+        <h2 id="about-ai">AI assistance</h2>
+        <p>Research, drafting aur tarteeb dene mein AI tools ki madad li gayi hai.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-limits">
+        <h2 id="about-limits">Limitations</h2>
+        <ul class="bullets">
+          <li>Mustanad Islami ulama ne is content ka mukammal review nahi kiya hai.</li>
+          <li>Tafsir ki kitabein zyada tar English tarjume mein padhi gayin, aur Ibn Kathir ka edition mukhtasar hai.</li>
+          <li>Jo riwayaat sunnah.com par maujood nahi hain, unhein wahan check karna mumkin nahi tha.</li>
+          <li>Hawale check kiye gaye hain, lekin ghaltiyan ya ghalat-fehmiyan phir bhi ho sakti hain.</li>
+          <li>Yahan ki koi baat fatwa ya aakhri deeni faisla nahi hai. Agar aap ko koi shak ho, to kisi mustanad aalim se poochhein.</li>
+        </ul>
+      </section>
+      <section class="about-section" aria-labelledby="about-corrections">
+        <h2 id="about-corrections">Corrections and feedback</h2>
+        <p>Aap ki islaah ka khair-maqdam hai. Aap in cheezon ke baare mein bata sakte hain:</p>
+        <ul class="bullets">
+          <li>Quran ke hawale ya Arabic matn mein ghalti</li>
+          <li>Tarjume ya wazahat mein koi masla</li>
+          <li>Hadees ka ghalat ya adhoora hawala</li>
+          <li>Koi aur ilmi baat ya ma'loomat mein ghalti</li>
+        </ul>
+        <p>Surah aur ayat ka number zaroor likhein aur masla samjhayein. Ho sake to koi mustanad hawala bhi dein.</p>
+        <p>Jo masail bataye jayenge, unhein maujooda maakhaz se mila kar dekha jayega. Mashwaron par tawajjoh se ghaur kiya jayega, lekin zaroori nahi ke har report par tabdeeli ki jaye.</p>
+      </section>
+      <section class="about-section" aria-labelledby="about-contact">
+        <h2 id="about-contact">Contact</h2>
+        <p>Email: <a href="mailto:sheikhshadab543@gmail.com">sheikhshadab543@gmail.com</a></p>
+      </section>
+    </article>
+    <p class="print-only print-footer">Quran Study Journal · About</p>
+  </template>
 
   <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
 

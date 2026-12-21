@@ -500,6 +500,7 @@
     if (!meta) return;
     flushNotes();
     current = num;
+    markAboutLink(false);
     store.set(KEY.last, String(num));
     document.title = `${meta.name} · Quran Study Journal`;
     el.topbarTitle.textContent = `${meta.number}. ${meta.name}`;
@@ -1243,7 +1244,7 @@
       setBookmarks(bookmarks);
 
       renderProgress();
-      if (current !== null) renderSurah(current);
+      if (current !== null) renderSurah(current); else renderSidebar();
       toast(failed ? `Import hua, lekin ${failed} notes save nahi ho sake.` : `Import mukammal: ${keys.length} notes`);
     };
     reader.onerror = () => toast("File parhi nahi ja saki.");
@@ -1268,6 +1269,26 @@
     const num = Number(m[1]);
     if (!SURAH_LIST.some((s) => s.number === num)) return null;
     return { num, ayah: m[2] ? Number(m[2]) : null };
+  }
+
+  /* ---------- About page: #/about (its text is the <template id="aboutPage"> in index.html) ---------- */
+  const isAbout = () => /^#\/about\/?$/.test(location.hash);
+  function markAboutLink(on) {
+    const a = $("#aboutLink");
+    if (!a) return;
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  function renderAbout(focus) {
+    flushNotes();
+    current = null; // no Surah is open; qj:lastSurah stays, so the app still reopens the last Surah
+    ++renderToken;  // a Surah file that is still loading must not draw over this page
+    renderSidebar();
+    markAboutLink(true);
+    document.title = "About · Quran Study Journal";
+    el.topbarTitle.textContent = "About";
+    el.page.replaceChildren($("#aboutPage").content.cloneNode(true));
+    window.scrollTo(0, 0);
+    if (focus) $("#aboutTitle").focus({ preventScroll: true });
   }
 
   function go(num) {
@@ -1343,7 +1364,11 @@
   window.addEventListener("pagehide", flushNotes);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushNotes(); });
 
+  const aboutLink = $("#aboutLink");
+  if (aboutLink) aboutLink.addEventListener("click", () => openNav(false));
+
   window.addEventListener("hashchange", () => {
+    if (isAbout()) { renderAbout(true); return; }
     const h = parseHash();
     if (!h) return;
     if (h.num === current && h.ayah && SURAH_CONTENT[h.num]) {
@@ -1366,6 +1391,7 @@
   renderFilters();
   const start = parseHash();
   if (start) renderSurah(start.num, start.ayah);
+  else if (isAbout()) renderAbout(false);
   else {
     const last = Number(store.get(KEY.last, ""));
     go(SURAH_LIST.some((s) => s.number === last) ? last : 114);
