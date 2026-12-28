@@ -42,15 +42,12 @@
             <div class="brand-title">Quran Journal</div>
             <div class="brand-sub">Para 1–30 · Study Notes</div>
           </div>
-        </div>
-
-        <div class="progress" aria-live="polite">
-          <div class="progress-row">
+          <div class="progress-row" aria-live="polite">
             <span>Progress</span>
-            <span id="progressText">0 / 94</span>
+            <span id="progressText">0 / 114</span>
           </div>
-          <div class="progress-bar"><span id="progressFill"></span></div>
         </div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
 
         <label class="search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -68,21 +65,22 @@
           <button type="button" class="chip" data-filter="done" aria-pressed="false">Complete</button>
           <button type="button" class="chip" data-filter="bookmarks" aria-pressed="false">Bookmarks</button>
         </div>
-        <div class="legend" aria-hidden="true">
-          <span><span class="dot-ready"></span>Verified</span>
-          <span><span class="dot-partial"></span>Partial</span>
-          <span><span class="dot-draft"></span>Draft</span>
-        </div>
       </div>
 
       <nav class="surah-nav">
         <ul id="surahList" class="surah-list"></ul>
         <p class="empty-search" id="emptySearch" hidden>Koi surah nahi mili.</p>
+        <div class="legend" aria-hidden="true">
+          <span><span class="dot-ready"></span>Verified</span>
+          <span><span class="dot-partial"></span>Partial</span>
+          <span><span class="dot-draft"></span>Draft</span>
+        </div>
       </nav>
 
       <div class="sidebar-foot">
         <a class="about-link" id="aboutLink" href="#/about">About, Sources &amp; Disclaimer</a>
-        <div class="foot-label">Notes Backup (JSON)</div>
+        <details class="backup">
+        <summary>Notes Backup (JSON)</summary>
         <div class="foot-actions">
           <button class="btn btn-sm" id="exportBtn" type="button" title="Apni notes ki JSON file save karein">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -95,6 +93,7 @@
           <input type="file" id="importFile" accept="application/json,.json" hidden />
         </div>
         <button class="link-btn" id="exportLegacyBtn" type="button" title="Purane (29 Nov 2026 se pehle wale) app version ke liye v2 backup">Purane app ke liye export</button>
+        </details>
       </div>
     </aside>
 

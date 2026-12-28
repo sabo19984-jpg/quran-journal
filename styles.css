@@ -1262,3 +1262,123 @@ button { font: inherit; color: inherit; }
   .about h2, .about h3 { break-after: avoid; page-break-after: avoid; }
   .about-section { margin-top: 5mm; padding-top: 4mm; }
 }
+
+/* =========================================================
+   Visual design, Phase 1 (approved 28 Dec 2026)
+   Uses only the existing colours and fonts. Keep this block last.
+   ========================================================= */
+
+/* 1. Word spacing (audit H1): Latin text only, Arabic untouched */
+body, input, select, textarea, button { word-spacing: .06em; }
+[lang="ar"], .ayah-ar, .ayah-end, .brand-mark { word-spacing: 0; }
+
+/* 2. First ayah closer to the top (H2) */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.fold > summary, .verified-note > summary, .sec-index summary, .backup > summary { position: relative; padding-right: 28px; }
+.fold > summary::after, .verified-note > summary::after, .sec-index summary::after, .backup > summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border: solid var(--text-mute); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+details[open] > summary::after { margin-top: -2px !important; transform: rotate(-135deg) !important; }
+
+.verified-note { display: block; padding: 0 14px; }
+.verified-note > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 8px; padding-bottom: 8px; line-height: 1.45; }
+.verified-note > summary svg { margin-top: 0; }
+.verified-note > p { padding: 2px 0 14px 24px; }
+
+.fold, .context.fold { margin-top: 0; border-top: 1px solid var(--border); }
+.verified-note + .fold, .draft-note + .fold { margin-top: 22px; }
+.fold > summary { display: flex; align-items: center; min-height: 56px; }
+.hero .fold h2 { margin: 0; }
+.fold[open] { padding-bottom: 22px; }
+.hero { padding-bottom: 12px; }
+.fold:last-child[open] { padding-bottom: 16px; }
+
+.sec-index summary { display: flex; align-items: center; min-height: 44px; margin: 0; }
+.sec-index { padding-top: 6px; padding-bottom: 6px; }
+.sec-index details[open] { padding-bottom: 8px; }
+
+/* 3. Surah menu (H4, H8, M12, M13, L7) */
+.sidebar-head { padding: 14px 12px 12px; }
+.brand { gap: 10px; margin-bottom: 10px; }
+.brand > div:nth-child(2) { flex: 1; min-width: 0; }
+.brand .progress-row { flex-direction: column; align-items: flex-end; margin: 0; line-height: 1.5; font-size: 12.5px; white-space: nowrap; }
+#progressText { color: var(--text); font-weight: 600; }
+.progress-bar { margin-bottom: 12px; }
+.para-jump { margin-top: 8px; }
+.filters { flex-wrap: nowrap; gap: 4px; margin-top: 8px; }
+.chip { flex: 1 1 auto; padding-left: 5px; padding-right: 5px; text-align: center; white-space: nowrap; }
+.surah-nav { padding-top: 0; }
+.legend { margin: 16px 8px 0; }
+.para-head { margin-top: 4px; }
+.sidebar-foot { padding: 6px 12px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+.about-link { min-height: 36px; margin: 0; padding: 4px 8px; }
+.backup > summary { display: flex; align-items: center; min-height: 36px; padding-left: 8px; font-size: 13.5px; font-weight: 600; color: var(--text-soft); }
+.backup[open] { padding-bottom: 6px; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .sidebar { visibility: hidden; box-shadow: none; transition: transform .25s ease, visibility 0s .25s; }
+  body.nav-open .sidebar { visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, .12); transition: transform .25s ease; }
+}
+@media (pointer: coarse) {
+  .chip { padding: 9px 5px; }
+  .para-head { margin-top: 0; }
+  .para-head-link { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+  .about-link, .backup > summary, .link-btn { min-height: 44px; }
+  .sec-index-list a { min-height: 44px; }
+  .refs summary { min-height: 44px; }
+}
+
+/* 4. Ayah links land below the top bar (H7) */
+.ayah, .verse { scroll-margin-top: 16px; }
+@media (max-width: 900px) { .ayah, .verse { scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); } }
+
+/* Flat colours instead of blur and gradient (L1) */
+.topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.verse.is-bookmarked { background: #FBF6EC; }
+
+/* 5. Reading hierarchy (H6): translation leads, tafsir supports, lessons are distinct */
+.translation { font-weight: 600; }
+.verse .translation { border-left: 3px solid var(--accent); }
+.ayah .tafsir li { font-size: calc(var(--read) - 1px); color: var(--text-soft); }
+.tafsir .lead { font-weight: 600; color: var(--text); }
+.tafsir .src { font-size: .88em; color: var(--text-mute); }
+.tafsir .own { margin-top: 1.1em; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.tafsir .own::before { display: none; }
+.tafsir .own .lead { color: var(--accent-ink); }
+.tafsir .own .src { color: var(--text-soft); }
+
+.lesson-sub { margin: 28px 0 6px; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--accent-ink); }
+.lesson-hint { margin-top: 0; }
+.lesson-sub + .bullets li, .lesson-hint + .bullets li { margin: 0; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: calc(var(--read) - 1px); }
+.lesson-sub + .bullets li::before, .lesson-hint + .bullets li::before { top: calc(.78em + 10px); }
+.lesson-sub + .bullets li:last-child, .lesson-hint + .bullets li:last-child { border-bottom: 0; }
+
+@media (max-width: 640px) {
+  .page { padding-top: 12px; }
+  .hero { padding: 18px 20px 6px; }
+  .hero-top { flex-flow: row wrap-reverse; align-items: flex-end; justify-content: space-between; gap: 4px 12px; }
+  .hero-titles { flex: 1 1 160px; }
+  .hero-ar { align-self: flex-start; margin-left: auto; }
+  .pills { margin-top: 14px; }
+  .draft-note { margin-top: 14px; }
+  .verified-note + .fold, .draft-note + .fold { margin-top: 14px; }
+  .fold > summary { min-height: 48px; }
+  .section-label { margin: 24px 0 12px; }
+}
+
+@media print {
+  .fold > summary::after, .verified-note > summary::after { display: none; }
+  .fold > summary, .verified-note > summary { min-height: 0; }
+  .hero .fold { padding: 3mm 0; }
+  .ayah .tafsir li { font-size: 9.8pt; }
+  .tafsir .own { padding: 1.5mm 3mm; }
+}
+
+/* Narrow desktop sidebar (264–283 px): keep all four filters on one row */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .filters { gap: 3px; }
+  .chip { padding-left: 2px; padding-right: 2px; font-size: 12px; }
+}

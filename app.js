@@ -505,6 +505,7 @@
     document.title = `${meta.name} · Quran Study Journal`;
     el.topbarTitle.textContent = `${meta.number}. ${meta.name}`;
     renderSidebar();
+    showActive();
 
     const token = ++renderToken;
     const cached = SURAH_CONTENT[num];
@@ -589,10 +590,10 @@
             <p><b>Draft notes.</b> Is surah ki tafsir aur hawale abhi verify nahi hue. Hadees ke hawale aur tareekhi baatein mustanad kitabon se check kiye baghair yaqeeni na samjhein.</p>
           </div>` : ""}
         ${st === "ready" ? `
-          <div class="draft-note verified-note" role="note">
-            ${ICON.book}
+          <details class="draft-note verified-note">
+            <summary>${ICON.book}<span><b>Verified.</b> Abhi baqi: Roman Urdu par kisi aalim ka review.</span></summary>
             ${data && data.verificationNote ? `<p><b>Verified.</b> ${esc(data.verificationNote)}</p>` : `<p><b>Verified (final audit, 24 Nov 2026).</b> Is surah ke har tafseeri nukte ko Tafsir Ibn Kathir aur Ma'arif al-Qur'an (quran.com par English tarjuma) se mila kar us ke saath hawala ya label likha gaya hai, aur hadees ke hawale sunnah.com par check kiye gaye. <b>Labels:</b> \"Ghaur (reflection)\" aur \"Amali sabaq (istinbaat)\" tafsir nahi balki naseehat hain; \"hamari wazahat\" / \"ayat ke alfaaz se\" is project ki apni tashreeh hai; tarjume mein qausain (brackets) ke alfaaz wazahati izafa hain. <b>Had-bandiyan:</b> tafseerein English tarjume se padhi gayin; pehle mufassireen ke aqwaal Ibn Kathir ke zariye hain; jin riwayaat ka darja bayan nahi wo wahin likha hai; Roman Urdu par kisi aalim ki nazar-e-saani abhi baqi hai.</p>`}
-          </div>` : ""}
+          </details>` : ""}
         ${st === "partial" ? `
           <div class="draft-note partial-note" role="note">
             ${ICON.warn}
@@ -600,15 +601,16 @@
           </div>` : ""}
 
         ${data ? `
-          <div class="hero-divider"></div>
-          <h2>Surah Overview</h2>
+          <details class="fold"${window.matchMedia("(max-width: 900px)").matches ? "" : " open"}>
+          <summary><h2>Surah Overview</h2></summary>
           <p class="overview-text">${esc(data.overview)}</p>
+          </details>
 
-          <div class="context">
-            <h2>Kyun aur kahan nazil hui?</h2>
+          <details class="fold context">
+            <summary><h2>Kyun aur kahan nazil hui?</h2></summary>
             <p class="context-note">${esc(revelation)}</p>
             <ul class="bullets">${data.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
-          </div>
+          </details>
         ` : ""}
       </section>`;
   }
@@ -621,6 +623,14 @@
   const isSajda = (num, n) => QURAN_SAJDA.includes(`${num}:${n}`);
   const sajdaPill = '<span class="sajda-pill" title="Is ayat par sajda-e-tilawat hai">۩ Sajdah</span>';
   const bullets = (arr) => `<ul class="bullets">${arr.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+
+  // Phase 1: display only. Same words in the same order; only wraps parts of a tafsir point in <span>.
+  const quietSources = (s) => esc(s).replace(/\[(?:sunnah\.com|Bukhari)[^\]]*\]/g, (m) => `<span class="src">${m}</span>`);
+  const tafsirBullets = (arr) => `<ul class="bullets tafsir">${arr.map((t) => {
+    const m = String(t).match(/^(?:Ayat|Ayaat|Amali sabaq|Ghaur|Zaati ghaur)[^:"“”]{0,70}:(?= )/);
+    const own = m && /^(?:Amali sabaq|Ghaur|Zaati ghaur)/.test(m[0]);
+    return `<li${own ? ' class="own"' : ""}>${m ? `<span class="lead">${esc(m[0])}</span>${quietSources(t.slice(m[0].length))}` : quietSources(t)}</li>`;
+  }).join("")}</ul>`;
 
   function ayahActions(num, n) {
     const ref = `${num}:${n}`;
@@ -645,7 +655,7 @@
         <p class="mini-label">Tarjuma</p>
         <p class="translation">${esc(a.translation)}</p>
         <p class="tafsir-label">Tafsir · Wazahat</p>
-        ${bullets(a.tafsir)}
+        ${tafsirBullets(a.tafsir)}
       </article>`;
     }).join("");
   }
@@ -679,7 +689,7 @@
         <div class="verses">${verses.join("")}</div>
         <div class="section-tafsir">
           <p class="tafsir-label">Tafsir · Wazahat (Ayat ${range})</p>
-          ${bullets(sec.tafsir)}
+          ${tafsirBullets(sec.tafsir)}
         </div>
       </article>`;
     }).join("");
@@ -692,10 +702,12 @@
     // Ayah-range index: lets a long surah be studied in smaller sittings (links are ordinary deep links)
     const secIndex = data.sections && data.sections.length >= 4 ? `
       <nav class="card sec-index no-print" aria-label="Surah ke hisse">
-        <p class="sec-index-title">Hisson ki fehrist — ek nashist mein ek hissa padhein</p>
+        <details>
+        <summary class="sec-index-title">Hisson ki fehrist — ek nashist mein ek hissa padhein</summary>
         <ol class="sec-index-list">${data.sections.map((sec) => `
           <li><a href="#/surah/${num}/${sec.from}"><span class="sec-range">${sec.from === sec.to ? sec.from : `${sec.from}–${sec.to}`}</span> ${esc(sec.title)}</a></li>`).join("")}
         </ol>
+        </details>
       </nav>` : "";
 
     // Bismillah: in Al-Fatihah it is ayah 1 (shown in the text); At-Tawbah has none.
@@ -1251,8 +1263,25 @@
     reader.readAsText(file);
   }
 
+  // Phase 1: keep the open Surah visible in the list (moves the list only, never the page).
+  function showActive() {
+    const nav = el.list.parentElement, a = el.list.querySelector(".surah-item.active");
+    if (!a) return;
+    const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
+  }
+
+  // Phase 1: folded parts must still print in full.
+  let foldedForPrint = [];
+  window.addEventListener("beforeprint", () => {
+    foldedForPrint = [...el.page.querySelectorAll("details:not([open])")];
+    foldedForPrint.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener("afterprint", () => { foldedForPrint.forEach((d) => { d.open = false; }); foldedForPrint = []; });
+
   /* ---------- Mobile nav ---------- */
   function openNav(open) {
+    if (!open && $("#sidebar").contains(document.activeElement) && window.matchMedia("(max-width: 900px)").matches) el.menuBtn.focus();
     document.body.classList.toggle("nav-open", open);
     el.scrim.hidden = !open;
     el.menuBtn.setAttribute("aria-expanded", String(open));
