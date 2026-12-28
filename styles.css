@@ -1265,7 +1265,7 @@ button { font: inherit; color: inherit; }
 
 /* =========================================================
    Visual design, Phase 1 (approved 28 Dec 2026)
-   Uses only the existing colours and fonts. Keep this block last.
+   Uses only the existing colours and fonts.
    ========================================================= */
 
 /* 1. Word spacing (audit H1): Latin text only, Arabic untouched */
@@ -1382,3 +1382,37 @@ details[open] > summary::after { margin-top: -2px !important; transform: rotate(
   .filters { gap: 3px; }
   .chip { padding-left: 2px; padding-right: 2px; font-size: 12px; }
 }
+
+/* =========================================================
+   Visual design, Phase 2A (approved 28 Dec 2026)
+   Uses only the existing palette colours. Keep this block last.
+   ========================================================= */
+
+/* M8: ayah marker, bookmarks and control borders are easier to see */
+.ayah-end, .mini-bm, .act-bm[aria-pressed="true"] { color: #8A6A3A; }
+.search, .note, .para-jump select, .check-box { border-color: var(--text-mute); }
+
+/* M4: references closed by default, with a count and an arrow */
+.refs summary { position: relative; min-height: 32px; padding-right: 28px; }
+.refs summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border: solid var(--text-mute); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.refs-count { font-weight: 500; color: var(--text-mute); }
+
+/* M7: finishing the Surah is the main action, at the end of every Surah */
+.surah-end { display: flex; justify-content: center; margin-top: 28px; }
+.surah-end .btn { justify-content: center; min-width: 220px; min-height: 44px; font-size: 15px; font-weight: 600; }
+
+/* M6: back to the section list */
+.to-index {
+  display: inline-flex; align-items: center; min-height: 32px; margin: 14px 0 0 -8px; padding: 0 8px;
+  border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--accent-ink); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.to-index:hover { background: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; }
+.sec-index-list a[aria-current] { margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: var(--radius-sm); background: var(--accent-soft); font-weight: 600; }
+
+@media (pointer: coarse) { .refs summary, .to-index { min-height: 44px; } }
+@media (max-width: 640px) { .surah-end .btn { width: 100%; } }
+@media print { .refs summary { position: static; min-height: 0; padding-right: 0; } .refs summary::after { display: none; } }

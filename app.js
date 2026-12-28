@@ -544,7 +544,7 @@
         <div class="crumbs">${paraLabel(meta)} <span aria-hidden="true">/</span> <span>${esc(meta.name)}</span></div>
         <div class="toolbar-actions">
           <button class="btn" data-done-btn>Mark complete</button>
-          <button class="btn btn-accent" data-print>${ICON.print} Print / Save as PDF</button>
+          <button class="btn" data-print>${ICON.print} Print / Save as PDF</button>
         </div>
       </div>`;
   }
@@ -552,8 +552,8 @@
   // Hawale (References): shown once, as the last item of a loaded surah's content (see fullContent).
   function refsBlock(data) {
     return data && data.references && data.references.length ? `
-      <details class="refs" open>
-        <summary>${ICON.book} Hawale (References)</summary>
+      <details class="refs">
+        <summary>${ICON.book} <span>Hawale (References)<span class="refs-count no-print"> · ${data.references.length}</span></span></summary>
         <ul class="refs-list">${data.references.map((r) => `
           <li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)}</a>` : esc(r.label)}${r.note ? ` <span class="ref-note">— ${esc(r.note)}</span>` : ""}</li>`).join("")}
         </ul>
@@ -660,6 +660,9 @@
     }).join("");
   }
 
+  // The section list (and the link back to it) is shown for Surahs with four or more sections.
+  const hasIndex = (sections) => !!sections && sections.length >= 4;
+
   function sectionCards(num, sections) {
     return sections.map((sec) => {
       const verses = [];
@@ -691,6 +694,7 @@
           <p class="tafsir-label">Tafsir · Wazahat (Ayat ${range})</p>
           ${tafsirBullets(sec.tafsir)}
         </div>
+        ${hasIndex(sections) ? `<button class="to-index no-print" type="button" data-to-index="${sec.from}" aria-label="Hisson ki fehrist par wapas jayein (ayat ${range} ke baad)"><span aria-hidden="true">↑&nbsp;</span>Hisson ki fehrist</button>` : ""}
       </article>`;
     }).join("");
   }
@@ -700,7 +704,7 @@
     const body = data.sections ? sectionCards(num, data.sections) : ayahCards(num, data.ayahs || []);
 
     // Ayah-range index: lets a long surah be studied in smaller sittings (links are ordinary deep links)
-    const secIndex = data.sections && data.sections.length >= 4 ? `
+    const secIndex = hasIndex(data.sections) ? `
       <nav class="card sec-index no-print" aria-label="Surah ke hisse">
         <details>
         <summary class="sec-index-title">Hisson ki fehrist — ek nashist mein ek hissa padhein</summary>
@@ -770,7 +774,8 @@
         </section>
       </div>
       </div>
-      ${refsBlock(data)}`;
+      ${refsBlock(data)}
+      <div class="surah-end no-print"><button class="btn btn-accent" type="button" data-done-btn>Mark complete</button></div>`;
   }
 
   function loadingCard() {
@@ -977,12 +982,13 @@
   });
 
   function syncDoneButton() {
-    const btn = el.page.querySelector("[data-done-btn]");
-    if (!btn || current === null) return;
+    if (current === null) return;
     const done = completed.has(current);
-    btn.classList.toggle("is-done", done);
-    btn.textContent = done ? "✓ Completed" : "Mark complete";
-    btn.setAttribute("aria-pressed", String(done));
+    el.page.querySelectorAll("[data-done-btn]").forEach((btn) => {
+      btn.classList.toggle("is-done", done);
+      btn.textContent = done ? "✓ Completed" : "Mark complete";
+      btn.setAttribute("aria-pressed", String(done));
+    });
   }
 
   /* ---------- Copy & Bookmark ---------- */
@@ -1279,6 +1285,21 @@
   });
   window.addEventListener("afterprint", () => { foldedForPrint.forEach((d) => { d.open = false; }); foldedForPrint = []; });
 
+  // Phase 2A: open the section list at the section just read, and move keyboard focus there.
+  function backToIndex(from) {
+    const box = el.page.querySelector(".sec-index details");
+    const link = box && box.querySelector(`a[href="#/surah/${current}/${from}"]`);
+    if (!link) return;
+    box.open = true;
+    box.querySelectorAll("a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
+    link.setAttribute("aria-current", "location");
+    // Leave the ayah address, so choosing the same section again works and Back returns to the reading place.
+    history.replaceState(null, "", `#/surah/${current}/${from}`);
+    history.pushState(null, "", `#/surah/${current}`);
+    link.scrollIntoView({ block: "center" });
+    link.focus({ preventScroll: true });
+  }
+
   /* ---------- Mobile nav ---------- */
   function openNav(open) {
     if (!open && $("#sidebar").contains(document.activeElement) && window.matchMedia("(max-width: 900px)").matches) el.menuBtn.focus();
@@ -1345,6 +1366,8 @@
   el.page.addEventListener("click", async (e) => {
     if (e.target.closest("[data-print]")) { flushNotes(); window.print(); return; }
     if (e.target.closest("[data-done-btn]") && current !== null) { toggleComplete(current); return; }
+    const back = e.target.closest("[data-to-index]");
+    if (back) { backToIndex(back.dataset.toIndex); return; }
     const retry = e.target.closest("[data-retry]");
     if (retry) { renderSurah(Number(retry.dataset.retry)); return; }
     const c = e.target.closest("[data-copy]");
