@@ -694,7 +694,7 @@
           <p class="tafsir-label">Tafsir · Wazahat (Ayat ${range})</p>
           ${tafsirBullets(sec.tafsir)}
         </div>
-        ${hasIndex(sections) ? `<button class="to-index no-print" type="button" data-to-index="${sec.from}" aria-label="Hisson ki fehrist par wapas jayein (ayat ${range} ke baad)"><span aria-hidden="true">↑&nbsp;</span>Hisson ki fehrist</button>` : ""}
+        ${hasIndex(sections) ? `<button class="to-index no-print" type="button" data-to-index="${sec.from}" aria-label="Fehrist par wapas jayein (ayat ${range} ke baad)"><span aria-hidden="true">↑&nbsp;</span>Fehrist par wapas jayein</button>` : ""}
       </article>`;
     }).join("");
   }
