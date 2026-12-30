@@ -373,14 +373,19 @@
   let current = null;
   let renderToken = 0;
   let filter = store.get(KEY.filter, "all");
-  if (!["all", "ready", "done", "bookmarks"].includes(filter)) filter = "all";
+  // The old saved value "ready" (every Surah) is no longer a filter, so it falls back to "all" once.
+  if (!["all", "notes", "done", "bookmarks"].includes(filter)) filter = "all";
   const migration = migrateNotes();
   const legacyMode = !migration.done; // migration stopped: keep the old positional keys, change nothing
   const reconcile = legacyMode ? { adopted: 0, keptBoth: 0 } : reconcileLegacy();
 
   const el = {
     list: $("#surahList"),
+    sidebar: $("#sidebar"),
+    menuClose: $("#menuClose"),
+    skipLink: $("#skipLink"),
     search: $("#searchInput"),
+    searchClear: $("#searchClear"),
     emptySearch: $("#emptySearch"),
     filters: $("#filters"),
     page: $("#page"),
@@ -415,13 +420,35 @@
   }
 
   /* ---------- Sidebar ---------- */
+  // Phase 2B-1: a search looks through every Surah, so "Sab" is shown as chosen while there is text.
+  // The saved filter is not changed; it applies again when the search is cleared.
   function renderFilters() {
+    const searching = !!el.search.value.trim();
     el.filters.querySelectorAll("[data-filter]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+      b.setAttribute("aria-pressed", String(b.dataset.filter === (searching ? "all" : filter)));
     });
+    el.searchClear.hidden = !el.search.value;
   }
 
+  // The list is rebuilt on every change: remember which control had keyboard focus, and give it back.
+  function holdListFocus() {
+    const a = document.activeElement;
+    if (!a || !el.list.contains(a)) return () => {};
+    const same = a.dataset.toggle ? `[data-toggle="${a.dataset.toggle}"]` : a.dataset.go ? `[data-go="${a.dataset.go}"]` : `a[href="${a.getAttribute("href")}"]`;
+    const kind = a.dataset.toggle ? ".check" : ".surah-link";
+    const at = [...el.list.querySelectorAll(".surah-item")].indexOf(a.closest(".surah-item"));
+    return () => {
+      const rows = el.list.querySelectorAll(".surah-item");
+      const near = rows[Math.min(at, rows.length - 1)]; // its row has left a filtered list
+      const t = el.list.querySelector(same) || (near && near.querySelector(kind)) || el.filters.querySelector('[aria-pressed="true"]');
+      if (t) t.focus({ preventScroll: true });
+    };
+  }
+
+  const LONG_MEANINGS = [20, 45, 83]; // too wide for one line in a narrow menu: these rows may use two (styles.css)
   function renderSidebar() {
+    renderFilters();
+    const giveFocusBack = holdListFocus();
     const q = el.search.value.trim().toLowerCase();
     const normalize = (s) => s.toLowerCase().replace(/['\-\s]/g, "");
     const nq = normalize(q);
@@ -430,10 +457,12 @@
     bookmarks.forEach((ref) => { const s = Number(ref.split(":")[0]); bmCount[s] = (bmCount[s] || 0) + 1; });
 
     const items = SURAH_LIST.filter((s) => {
-      if (filter === "ready" && !statusOf(s.number)) return false;
-      if (filter === "done" && !completed.has(s.number)) return false;
-      if (filter === "bookmarks" && !bmCount[s.number]) return false;
-      if (!q) return true;
+      if (!q) {
+        if (filter === "notes") return withNotes.has(s.number);
+        if (filter === "done") return completed.has(s.number);
+        if (filter === "bookmarks") return !!bmCount[s.number];
+        return true;
+      }
       return (
         normalize(s.name).includes(nq) ||
         s.arabic.includes(q) ||
@@ -463,7 +492,7 @@
             <span class="surah-num">${s.number}</span>
             <span class="surah-names">
               <span class="surah-en"><span class="surah-en-text">${esc(s.name)}</span>${st === "ready" ? '<span class="dot-ready" title="Verified — har tafseeri nukte ka hawala ya label check kiya gaya" aria-label="Verified"></span>' : ""}${tags}</span>
-              <span class="surah-meta"><span class="surah-meta-text">${st ? "" : "Soon · "}${s.verses} ayaat · ${paraLabel(s)} · ${esc(s.meaning)}</span></span>
+              <span class="surah-meta${LONG_MEANINGS.includes(s.number) ? " is-long" : ""}"><span class="surah-meta-text">${st ? "" : "Soon · "}${esc(s.meaning)}&lrm; · ${s.verses} ayaat${showParaHeads ? "" : ` · ${paraLabel(s)}`}</span></span>
             </span>
             <span class="surah-ar" lang="ar">${s.arabic}</span>
           </button>
@@ -472,10 +501,12 @@
           </button>
         </li>`;
     }).join("");
+    giveFocusBack();
 
     el.emptySearch.hidden = items.length > 0;
     el.emptySearch.textContent = filter === "bookmarks" && !q
       ? "Abhi koi bookmark nahi. Kisi ayat par bookmark icon dabayein."
+      : filter === "notes" && !q ? "Abhi aap ki koi note nahi. Kisi surah ke aakhir mein apni note likhein."
       : filter === "done" && !q ? "Abhi koi surah complete mark nahi ki gayi." : "Koi surah nahi mili.";
   }
 
@@ -1347,8 +1378,11 @@
   function showActive() {
     const nav = el.list.parentElement, a = el.list.querySelector(".surah-item.active");
     if (!a) return;
-    const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
-    if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
+    // On very short windows the whole menu scrolls, below its fixed name and search (styles.css, Phase 2B-1).
+    const whole = getComputedStyle(nav).overflowY === "visible";
+    const box = whole ? el.sidebar : nav, b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+    const top = whole ? el.sidebar.querySelector(".head-top").getBoundingClientRect().bottom : b.top;
+    if (r.top < top || r.bottom > b.bottom) box.scrollTop += r.top - top - (b.bottom - top - r.height) / 2;
   }
 
   // Phase 1: folded parts must still print in full.
@@ -1375,16 +1409,24 @@
   }
 
   /* ---------- Mobile nav ---------- */
+  const drawer = window.matchMedia("(max-width: 900px)");
   function openNav(open) {
-    if (!open && $("#sidebar").contains(document.activeElement) && window.matchMedia("(max-width: 900px)").matches) el.menuBtn.focus();
+    // While the slide-in menu is open, the page behind it cannot take focus.
+    [el.main, el.menuBtn.parentElement].forEach((x) => { x.inert = open; });
+    // Tapping outside the menu drops focus to <body>, so that counts as "was in the menu" too.
+    const at = document.activeElement, wasOpen = document.body.classList.contains("nav-open");
+    if (!open && drawer.matches && (el.sidebar.contains(at) || (wasOpen && at === document.body))) el.menuBtn.focus({ preventScroll: true });
     document.body.classList.toggle("nav-open", open);
     el.scrim.hidden = !open;
     el.menuBtn.setAttribute("aria-expanded", String(open));
     if (open) {
       const active = el.list.querySelector(".surah-item.active");
       if (active) active.scrollIntoView({ block: "center" });
+      el.menuClose.focus({ preventScroll: true });
     }
   }
+  // Turning a large phone sideways can change the slide-in menu to the fixed one: never leave the page blocked.
+  drawer.addEventListener("change", () => openNav(false));
 
   /* ---------- Routing: #/surah/114 or #/surah/114/3 ---------- */
   function parseHash() {
@@ -1425,7 +1467,7 @@
     const toggle = e.target.closest("[data-toggle]");
     if (toggle) { toggleComplete(Number(toggle.dataset.toggle)); return; }
     const link = e.target.closest("[data-go]");
-    if (link) { go(Number(link.dataset.go)); openNav(false); }
+    if (link) { el.search.value = ""; go(Number(link.dataset.go)); openNav(false); }
   });
 
   el.filters.addEventListener("click", (e) => {
@@ -1433,7 +1475,7 @@
     if (!b) return;
     filter = b.dataset.filter;
     store.set(KEY.filter, filter);
-    renderFilters();
+    el.search.value = ""; // choosing a filter ends a search
     renderSidebar();
   });
 
@@ -1464,17 +1506,21 @@
   });
 
   el.search.addEventListener("input", renderSidebar);
+  el.searchClear.addEventListener("click", () => { el.search.value = ""; renderSidebar(); showActive(); el.search.focus(); });
   const paraJump = $("#paraJump");
   if (paraJump) {
     paraJump.innerHTML = '<option value="">Para par jayein…</option>' + PARAS.map((p) => `<option value="${p.number}">Para ${p.number} · ${esc(p.name)} (${p.start})</option>`).join("");
     paraJump.addEventListener("change", () => {
       const p = PARAS.find((x) => String(x.number) === paraJump.value);
       paraJump.value = "";
-      if (p) { location.hash = paraLink(p); openNav(false); }
+      if (p) { el.search.value = ""; renderSidebar(); location.hash = paraLink(p); openNav(false); }
     });
   }
   el.menuBtn.addEventListener("click", () => openNav(!document.body.classList.contains("nav-open")));
   el.scrim.addEventListener("click", () => openNav(false));
+  el.menuClose.addEventListener("click", () => openNav(false));
+  // Moves keyboard focus only: the address (and so the open Surah) and the reading place stay as they are.
+  el.skipLink.addEventListener("click", (e) => { e.preventDefault(); el.main.focus({ preventScroll: true }); });
   el.printTop.addEventListener("click", () => { flushNotes(); window.print(); });
   el.exportBtn.addEventListener("click", exportNotes);
   const exportLegacyBtn = $("#exportLegacyBtn");
