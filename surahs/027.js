@@ -152,7 +152,7 @@ registerSurah(27, {
         "Ayaat 56–58 — ayat ke alfaaz se: Lut (as) ki qaum ne paakbaazi ko jurm bana diya aur unhein nikaalne ka faisla kiya; Allah ne Lut aur un ke ghar walon ko bacha liya, magar biwi peechhe reh gayi, aur baaqi par pattharon ki baarish hui. Ghaur (reflection): jab samaj paakeezgi ko \"ta'na\" bana de to ye bigaad ki intiha hai.",
         "Ayat 59 — Ibn Kathir: Allah ki hamd us ki be-shumaar nematon aur sifaat par, aur us ke chune hue bandon par salaam — Abdur-Rahman bin Zaid: anbiya (Quran 37:180–182); Thawri aur Suddi: Muhammad ﷺ ke Sahaba; Ibn Kathir: dono raayein mumkin hain.",
         "Ayaat 60–61 — ayat ke alfaaz se aur Ibn Kathir: aasman-o-zameen, baarish, baagh, thehri hui zameen (Quran 40:64), nehrein, pahad aur do samundaron ki aad — sab Allah ki qudrat; har sawal ke baad \"kya Allah ke saath koi aur ilah hai?\"",
-        "Ayat 62 — Ibn Kathir: be-qaraar shakhs musibat mein sirf Allah ko pukarta hai (Quran 17:67; 16:53). Musnad Ahmad ki riwayat (Ibn Kathir ke hawale se): Nabi ﷺ ne Balhujaim ke ek shakhs se farmaya: main us Allah ki taraf bulata hoon jo takleef mein pukarne par door karta hai, jungle mein bhatakne par raasta dikhata hai aur qahat mein fasal ugaata hai; aur naseehat ki: kisi ko bura na kaho aur kisi neki ko chhota na samjho, chahe muskura kar milna ho (isi ma'na ki riwayat Abu Dawud mein: sunnah.com: Sunan Abi Dawud 4084 — Al-Albani: Sahih). Amali sabaq (istinbaat): ayat 62 musibat ke waqt ki dua aur yaqeen hai.",
+        "Ayat 62 — Ibn Kathir: be-qaraar shakhs musibat mein sirf Allah ko pukarta hai (Quran 17:67; 16:53). Musnad Ahmad ki riwayat (Ibn Kathir ke hawale se): Nabi ﷺ ne Balhujaim ke ek shakhs se farmaya: main us Allah ki taraf bulata hoon jo takleef mein pukarne par door karta hai, jungle mein bhatakne par raasta dikhata hai aur qahat mein fasal ugaata hai; aur naseehat ki: kisi ko bura na kaho aur kisi neki ko chhota na samjho, chahe muskura kar milna ho (isi ma'na ki riwayat Abu Dawud mein: sunnah.com: Sunan Abi Dawud 4084 — Al-Albani: Sahih). Amali sabaq (istinbaat): ayat 62 musibat ke waqt Allah hi se dua maangne ka yaqeen dilati hai.",
         "Ayaat 63–64 — Ibn Kathir: aasmani aur zameeni nishaanon (sitaron) se raasta (Quran 16:16; 6:97); hawaein baarish ki khushkhabri; Allah takhleeq shuru karta aur dobara karega (Quran 30:27), aasman se baarish aur zameen se paidawar deta hai.",
         "Ayaat 65–66 — Ibn Kathir: ghaib ka ilm Allah ke siwa kisi ko nahi — ye mutlaq istisna hai (Quran 6:59; 31:34); aasman-o-zameen walon ko ye bhi ma'loom nahi ke Qayamat kab aayegi (Quran 7:187)."
       ]
@@ -224,7 +224,7 @@ registerSurah(27, {
     applications: [
       "Har kamyabi par Sulaiman (as) ki dua (ayat 19) aur \"ye mere Rabb ka fazl hai taake mujhe aazmaye\" (ayat 40) yaad karein (istinbaat).",
       "Kisi ki ghalti ka faisla karne se pehle us ki baat sunein — jaise Sulaiman (as) ne hud-hud ko mauqa diya (ayaat 21–27 se istinbaat).",
-      "Musibat ya pareshani mein ayat 62 ko dua bana kar padhein — be-qaraar ki pukaar Allah sunta hai (istinbaat).",
+      "Musibat ya pareshani mein Allah hi se dua karein — be-qaraar ki pukaar Allah sunta hai (ayat 62 se istinbaat).",
       "Musibat ko kisi insaan ki \"nahoosat\" na samjhein, ise aazmaish samjhein (ayat 47 se istinbaat).",
       "Daawat ya naseehat ka khat / paighaam mukhtasar, Bismillah se shuru aur wazeh rakhein (ayaat 30–31 se istinbaat).",
       "Dawat dene ke baad natije ka bojh na uthayein — sunna Allah ki taufeeq se hai (ayaat 80–81 se istinbaat)."

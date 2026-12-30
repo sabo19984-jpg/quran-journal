@@ -184,7 +184,7 @@ registerSurah(25, {
         "Ayaat 68–69 — Sahihain mein Ibn Mas'ud (ra) ki riwayat (upar context dekhiye). Ibn Abbas: kuch mushrikeen jinhon ne bahut qatl aur zina kiye the aa kar kehne lage ke kya hamare gunahon ka kaffara hai? To ye ayat aur Quran 39:53 nazil huin (Ibn Kathir). \"Athaama\" — Abdullah bin 'Amr aur 'Ikrimah: Jahannam ki ek waadi; Suddi: saza.",
         "Ayaat 70–71 — Ibn Kathir: tauba, imaan aur neik amal se Allah buraiyon ko nekiyon se badal deta hai; Ibn Kathir yahan ek riwayat laate hain jis mein Nabi ﷺ ne ek shakhs se farmaya: \"Allah tumhare gunah bakhsh dega aur tumhari buraiyon ko nekiyon se badal dega\" — us ne poochha: \"meri ghaddariyan aur badkaariyan bhi?\" farmaya: \"haan, wo bhi\" (Ibn Kathir ne yahan collection ka naam is hisse mein nahi diya). Ghaur (reflection): tauba ka darwaza kitna bhi bada gunah ho khula hai.",
         "Ayat 72 — Ibn Kathir: wo jhoot, be-hayaai, kufr aur behooda baaton ki majlison mein haazir nahi hote ('Amr bin Qais: be-hayaai ki majlisein); ek raaye: jhooti gawahi nahi dete — Sahihain mein Abu Bakrah (ra) ki hadees (Ibn Kathir ke hawale se) ke bade gunahon mein jhooti baat aur jhooti gawahi bhi hai. Siyaq ke mutabiq Ibn Kathir ke nazdeek murad ye hai ke wo aisi jagahon par maujood hi nahi hote, aur guzarna pade to izzat se guzar jaate hain.",
-        "Ayaat 73–74 — ayat ke alfaaz se: wo Allah ki aayaat ko andhe behre ho kar nahi sunte balke samajh kar; aur ghar walon se aankhon ki thandak aur parhezgaron ka imaam banne ki dua karte hain. Amali sabaq (istinbaat): ayat 74 ki dua ghar ke liye roz maangein.",
+        "Ayaat 73–74 — ayat ke alfaaz se: wo Allah ki aayaat ko andhe behre ho kar nahi sunte balke samajh kar; aur ghar walon se aankhon ki thandak aur parhezgaron ka imaam banne ki dua karte hain. Amali sabaq (istinbaat): ayat 74 ki dua ghar ke liye maangte rahein.",
         "Ayaat 75–77 — Abu Ja'far al-Baqir, Sa'eed bin Jubair, Dahhak, Suddi: \"al-ghurfah\" (Jannat ka baala khana) apni bulandi ki wajah se is naam se hai; ye un ke sabr ka badla hai (Ibn Kathir; Quran 13:23–24). Ayat 77 — Ibn Kathir: agar tumhari dua aur ibadat na hoti to Allah tumhari parwah na karta."
       ]
     }
@@ -204,7 +204,7 @@ registerSurah(25, {
       "Kisi bad-tameezi ka jawab salaam aur narmi se dein (ayat 63 se istinbaat).",
       "Kharch mein israaf aur kanjoosi dono se bachein (ayat 67 se istinbaat).",
       "Purane gunah se mayoos na hon — tauba, imaan aur neik amal se buraiyan nekiyon mein badal sakti hain (ayaat 70–71 se istinbaat).",
-      "Ghar walon ke liye ayat 74 ki dua roz padhein (ayat 74 se istinbaat)."
+      "Ghar walon ke liye ayat 74 ki dua maangte rahein (ayat 74 se istinbaat)."
     ]
   },
   vocabulary: [

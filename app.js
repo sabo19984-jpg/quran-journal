@@ -663,8 +663,77 @@
   // The section list (and the link back to it) is shown for Surahs with four or more sections.
   const hasIndex = (sections) => !!sections && sections.length >= 4;
 
+  /* tafsir-placement:start */
+  // Display only: shows a section's tafsir beside the ayah that the point itself names.
+  // No text is changed. A point moves only if its own opening label gives the ayah; anything unclear stays at the end.
+  // Checked by tools/tafsir-placement-check.js.
+
+  // Sections kept as they were, because a point there refers to the point beside it ("surah:first ayah").
+  const TAFSIR_AS_IS = new Set(["2:94", "2:183", "3:110", "3:144", "3:154", "3:169", "4:49", "4:58", "4:64", "5:41", "56:88", "93:6"]);
+
+  // Lessons written inside a labelled point go to the end of their section. These 35 were reviewed one by one
+  // (Reports/TAFSIR-LESSON-SOURCE-CHECK.md) and get a box of their own, so nobody takes them for tafsir.
+  // At the ayah: the lesson repeats something specific from that ayah, or a checked source ties it there.
+  const LESSON_AT_AYAH = new Set([
+    "21:3-5", "23:28-29", "24:19", "25:67", "27:43-44", "28:22-24", "28:77", "28:81-82", "31:27", "33:57-58", "35:2",
+    "35:32", "36:26-27", "39:10", "46:15", "52:35-36", "57:3", "59:10", "60:12", "62:3-4", "62:5", "75:37-40"
+  ]);
+  // At the end of the section: clear on its own, or broader than its ayah.
+  const LESSON_AT_END = new Set([
+    "22:63-66", "23:33-38", "23:63-67", "23:115", "25:73-74", "27:17-19", "27:62", "54:15-17", "55:10-13", "66:5", "70:4", "70:10-14", "80:23"
+  ]);
+
+  // "Ayat 13 …", "Ayaat 10–12 …", "Ayat 2 aur 3 …" at the start, or "Naskh (ayat 106) …". Never "2:255".
+  function tafsirLabel(text) {
+    const m = text.match(/^Ayaa?t (\d+)(?:[–-](\d+)| aur (\d+))?(?![\d–-]|:\d)/) || text.match(/^[^:—(]{2,45}\(ayaa?t (\d+)(?:–(\d+))?[,)]/);
+    if (!m) return null;
+    const from = Number(m[1]), to = Number(m[2] || m[3] || m[1]);
+    return to < from || (m[3] && to !== from + 1) ? null : { from, to };
+  }
+
+  // Returns { after: Map(ayah → [{ from, to, points, lessons }]), rest: points left at the end of the section,
+  // lessons: reviewed lessons for the end of the section [{ from, to, text }] }.
+  function placeTafsir(num, sec) {
+    const after = new Map(), rest = [], lessons = [];
+    if (sec.from === sec.to || TAFSIR_AS_IS.has(`${num}:${sec.from}`)) return { after, rest: [...sec.tafsir], lessons };
+    for (const text of sec.tafsir) {
+      const l = tafsirLabel(text);
+      const whole = l && l.from === sec.from && l.to === sec.to;
+      if (!l || whole || l.from < sec.from || l.to > sec.to) { rest.push(text); continue; }
+      const key = `${num}:${l.from === l.to ? l.to : `${l.from}-${l.to}`}`;
+      const cut = text.search(/ (?:Amali sabaq \(istinbaat\)|Ghaur \(reflection\)): /);
+      const groups = after.get(l.to) || [];
+      let group = groups.find((g) => g.from === l.from);
+      if (!group) groups.push(group = { from: l.from, to: l.to, points: [], lessons: [] });
+      group.points.push(cut < 0 ? text : text.slice(0, cut));
+      after.set(l.to, groups);
+      if (cut < 0) continue;
+      const lesson = text.slice(cut + 1);
+      if (LESSON_AT_AYAH.has(key)) group.lessons.push(lesson);
+      else if (LESSON_AT_END.has(key)) lessons.push({ from: l.from, to: l.to, text: lesson });
+      else rest.push(lesson);
+    }
+    return { after, rest, lessons };
+  }
+  /* tafsir-placement:end */
+
+  // Heading for what stays at the end of a section: its tafsir, or only its lessons.
+  function restLabel(rest, moved, range) {
+    const kinds = ["Amali sabaq", "Ghaur", "Zaati ghaur"].filter((k) => rest.some((t) => t.startsWith(k)));
+    const onlyLessons = moved && rest.every((t) => kinds.some((k) => t.startsWith(k)));
+    return onlyLessons ? `${kinds.join(" · ")} (Ayat ${range})` : `Tafsir · Wazahat (Ayat ${range})`;
+  }
+
+  // A reviewed lesson in its own green box, headed with its type and ayah: "Ghaur (Ayat 115)".
+  const lessonBox = (from, to, text) => `
+          <div class="lesson-box">
+            <p class="tafsir-label">${text.startsWith("Ghaur") ? "Ghaur" : "Amali sabaq"} (${from === to ? `Ayat ${to}` : `Ayaat ${from}–${to}`})</p>
+            ${tafsirBullets([text])}
+          </div>`;
+
   function sectionCards(num, sections) {
     return sections.map((sec) => {
+      const placed = placeTafsir(num, sec);
       const verses = [];
       for (let n = sec.from; n <= sec.to; n++) {
         const tr = sec.translations[n - sec.from] || "";
@@ -680,6 +749,11 @@
             ${arabicLine(num, n)}
             <p class="translation">${esc(tr)}</p>
           </div>`);
+        for (const g of placed.after.get(n) || []) verses.push(`
+          <div class="verse-tafsir">
+            <p class="tafsir-label">Tafsir · Wazahat${g.from === g.to ? "" : ` (Ayaat ${g.from}–${g.to})`}</p>
+            ${tafsirBullets(g.points)}
+          </div>${g.lessons.map((t) => lessonBox(g.from, g.to, t)).join("")}`);
       }
       const range = sec.from === sec.to ? `${sec.from}` : `${sec.from}–${sec.to}`;
       return `
@@ -690,10 +764,10 @@
         </div>
         <p class="mini-label">Arabic aur Tarjuma</p>
         <div class="verses">${verses.join("")}</div>
-        <div class="section-tafsir">
-          <p class="tafsir-label">Tafsir · Wazahat (Ayat ${range})</p>
-          ${tafsirBullets(sec.tafsir)}
-        </div>
+        ${placed.rest.length ? `<div class="section-tafsir">
+          <p class="tafsir-label">${restLabel(placed.rest, placed.after.size > 0, range)}</p>
+          ${tafsirBullets(placed.rest)}
+        </div>` : ""}${placed.lessons.map((l) => lessonBox(l.from, l.to, l.text)).join("")}
         ${hasIndex(sections) ? `<button class="to-index no-print" type="button" data-to-index="${sec.from}" aria-label="Fehrist par wapas jayein (ayat ${range} ke baad)"><span aria-hidden="true">↑&nbsp;</span>Fehrist par wapas jayein</button>` : ""}
       </article>`;
     }).join("");

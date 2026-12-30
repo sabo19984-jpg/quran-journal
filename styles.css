@@ -819,7 +819,15 @@ button { font: inherit; color: inherit; }
   font-size: 13px;
   font-weight: 600;
 }
-.verse + .verse { border-top: 1px dashed var(--border); }
+.verse + .verse, .verse-tafsir + .verse, .lesson-box + .verse { border-top: 1px dashed var(--border); }
+/* Tafsir shown beside the ayah it names */
+.verse-tafsir { padding: 6px 0 14px; }
+.verse-tafsir + .verse-tafsir { padding-top: 0; }
+/* A reviewed lesson: its own green box, apart from the tafsir */
+.lesson-box { margin: 4px 0 18px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.section-tafsir + .lesson-box, .verses + .lesson-box, .lesson-box + .lesson-box { margin-top: 14px; }
+.lesson-box .tafsir-label { margin-bottom: 6px; color: var(--accent-ink); }
+.lesson-box .tafsir .own { margin: 0; padding: 0; background: none; }
 .verse .ayah-ar { margin-bottom: 10px; font-size: 28px; }
 .verse .translation {
   margin-bottom: 10px;
@@ -1162,6 +1170,10 @@ button { font: inherit; color: inherit; }
   .verse .ayah-ar { font-size: 17pt; margin-bottom: 1mm; }
   .verse .translation { padding: 0 0 0 3mm; font-size: 10pt; }
   .section-tafsir { margin-top: 2mm; padding-top: 3mm; }
+  .verse-tafsir { padding: 1mm 0 2.5mm; }
+  .verse-tafsir li { break-inside: avoid; page-break-inside: avoid; }
+  .lesson-box { margin: 1.5mm 0 3mm; padding: 2mm 3mm; break-inside: avoid; page-break-inside: avoid; }
+  .section-card .tafsir-label { break-after: avoid; page-break-after: avoid; }
 
   .ayah.is-bookmarked:not(.section-card) { box-shadow: none; border-color: #DDD6CB; }
 

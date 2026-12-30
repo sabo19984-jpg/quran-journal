@@ -54,7 +54,7 @@ registerSurah(46, {
       ],
       tafsir: [
         "Ayaat 13–14 — ayat ke alfaaz se: \"Rabbunallah\" ka iqraar aur us par istiqaamat — na dar na gham (Quran 41:30).",
-        "Ayat 15 — Ibn Kathir: Tauheed aur ikhlaas ke baad waalidain ka zikr — Quran mein ye dono aksar saath aate hain (Quran 17:23; 31:14). \"Kurhan\" — hamal mein thakan, beemari, ulti, bojh aur pareshani, phir wiladat ki dard bhari takleef. \"Tees maheene\" — 'Ali (ra) ne is ayat aur Quran 31:14 aur 2:233 (do saal doodh pilana) ko mila kar istidlaal kiya ke hamal ki kam az kam muddat chhe maheene hai (Ibn Kathir). Ayat ke alfaaz se: chaalees saal ki umr par jo dua sikhayi gayi — shukr (apne aur waalidain par nematon ka), neik amal, aulaad ki islaah, tauba aur Islam ka iqraar. Amali sabaq (istinbaat): ye dua har umr mein, aur khaas taur par chaalees ke qareeb, roz ki dua banayein; maa ki \"kurhan\" yaad kar ke us ki khidmat.",
+        "Ayat 15 — Ibn Kathir: Tauheed aur ikhlaas ke baad waalidain ka zikr — Quran mein ye dono aksar saath aate hain (Quran 17:23; 31:14). \"Kurhan\" — hamal mein thakan, beemari, ulti, bojh aur pareshani, phir wiladat ki dard bhari takleef. \"Tees maheene\" — 'Ali (ra) ne is ayat aur Quran 31:14 aur 2:233 (do saal doodh pilana) ko mila kar istidlaal kiya ke hamal ki kam az kam muddat chhe maheene hai (Ibn Kathir). Ayat ke alfaaz se: chaalees saal ki umr par jo dua sikhayi gayi — shukr (apne aur waalidain par nematon ka), neik amal, aulaad ki islaah, tauba aur Islam ka iqraar. Amali sabaq (istinbaat): ye dua har umr mein, aur khaas taur par chaalees ke qareeb, maangte rahein; maa ki \"kurhan\" yaad kar ke us ki khidmat.",
         "Ayat 16 — ayat ke alfaaz se: aise logon ke behtareen amal qubool aur buraiyon se darguzar. Ghaur (reflection): Allah \"ahsan\" (behtareen) amal qubool karta hai — yaani amal ke darje bhi hain; main apne amal ka meyaar kaise badhaun?"
       ]
     },
@@ -131,7 +131,7 @@ registerSurah(46, {
       "Jinn bhi Quran sun kar daa'i ban gaye; Ulul-'Azm jaisa sabr (ayaat 29–31, 35)."
     ],
     applications: [
-      "Ayat 15 ki dua yaad kar ke roz padhein — shukr, neik amal, aulaad ki islaah aur tauba (istinbaat).",
+      "Ayat 15 ki dua yaad kar ke maangte rahein — shukr, neik amal, aulaad ki islaah aur tauba (istinbaat).",
       "Maa ki takleef (\"kurhan\") ko yaad kar ke is hafte us ki koi khaas khidmat karein (ayat 15 se istinbaat).",
       "Waalidain ki naseehat par jhunjhlahat ke kalimaat (\"uff\") se bachne ka ehd (ayat 17 se istinbaat).",
       "Duniya ki har lazzat ko \"abhi\" poora karne ki aadat par lagaam — 'Umar (ra) ka andaaz (ayat 20 se istinbaat).",
