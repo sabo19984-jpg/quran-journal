@@ -1511,3 +1511,13 @@ details[open] > summary::after { margin-top: -2px !important; transform: rotate(
 .surah-nav { container-type: inline-size; }
 @container (max-width: 274px) { .is-long .surah-meta-text { white-space: normal; } }
 @media (max-width: 900px), (pointer: coarse) { @container (max-width: 292px) { .is-long .surah-meta-text { white-space: normal; } } } /* larger tick boxes leave less room */
+
+/* =========================================================
+   Visual design, Phase 2B-3: reading and search repairs
+   ========================================================= */
+
+/* VIS-03: a long title must not squeeze the ayah range onto two lines */
+.section-head .ayah-badge { flex: none; white-space: nowrap; }
+
+/* VIS-01: a Quran pause mark stays beside its word (wrapped by arabicLine in app.js) */
+.ar-keep { white-space: nowrap; }

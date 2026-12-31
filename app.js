@@ -669,7 +669,9 @@
 
   function arabicLine(num, n) {
     const text = (QURAN_AR[num] && QURAN_AR[num][n - 1]) || "";
-    return `<p class="ayah-ar" lang="ar" dir="rtl">${text} <span class="ayah-end">﴿${toArabicNum(n)}﴾</span></p>`;
+    // VIS-01: display only. A word and its pause mark stay on one line; same characters in the same order.
+    const kept = text.replace(/\S+(?: [\u06D6-\u06DC])+(?= |$)/g, (m) => `<span class="ar-keep">${m}</span>`);
+    return `<p class="ayah-ar" lang="ar" dir="rtl">${kept} <span class="ayah-end">﴿${toArabicNum(n)}﴾</span></p>`;
   }
 
   const isSajda = (num, n) => QURAN_SAJDA.includes(`${num}:${n}`);
@@ -1407,6 +1409,15 @@
     if (r.top < top || r.bottom > b.bottom) box.scrollTop += r.top - top - (b.bottom - top - r.height) / 2;
   }
 
+  // NV-14: a changed search starts at its first result (moves the list only, never the page).
+  function showFirst() {
+    const nav = el.list.parentElement, whole = getComputedStyle(nav).overflowY === "visible"; // as in showActive()
+    const box = whole ? el.sidebar : nav;
+    const top = (whole ? el.sidebar.querySelector(".head-top").getBoundingClientRect().bottom : box.getBoundingClientRect().top);
+    const hidden = top - el.list.getBoundingClientRect().top;
+    if (hidden > 0) box.scrollTop -= hidden;
+  }
+
   // Phase 1: folded parts must still print in full.
   let foldedForPrint = [];
   window.addEventListener("beforeprint", () => {
@@ -1528,7 +1539,10 @@
     }
   });
 
-  el.search.addEventListener("input", renderSidebar);
+  el.search.addEventListener("input", () => {
+    renderSidebar();
+    if (el.search.value.trim()) showFirst(); else showActive(); // emptied: same as the clear button
+  });
   el.searchClear.addEventListener("click", () => { el.search.value = ""; renderSidebar(); showActive(); el.search.focus(); });
   const paraJump = $("#paraJump");
   if (paraJump) {
