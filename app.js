@@ -516,13 +516,14 @@
     el.progressFill.style.width = `${(n / TOTAL) * 100}%`;
   }
 
-  function toggleComplete(num) {
+  function toggleComplete(num, btn) {
     if (completed.has(num)) completed.delete(num);
     else completed.add(num);
     setCompleted(completed);
     renderSidebar();
     renderProgress();
     syncDoneButton();
+    syncOwnPills(btn);
   }
 
   /* ---------- Main page ---------- */
@@ -591,10 +592,34 @@
       </details>` : "";
   }
 
+  // The reader's own marks on the opening card: Completed and this Surah's bookmarks.
+  function ownPills(num) {
+    const bms = [...bookmarks].filter((r) => r.startsWith(num + ":")).map((r) => Number(r.split(":")[1])).sort((a, b) => a - b);
+    return (completed.has(num) ? '<li class="pill pill-done">✓ Completed</li>' : "") +
+      (bms.length ? `<li class="pill pill-bm no-print">${ICON.bookmarkSm} ${bms.map((n) => `<a href="#/surah/${num}/${n}" class="bm-link">${n}</a>`).join(" · ")}</li>` : "");
+  }
+
+  // Redraws only those marks after a change, so nothing else on the page (typed notes, open parts) is touched.
+  // The card may become taller or shorter, so the pressed button is kept where it is on the screen.
+  // Without a button on this page (tick in the menu), the text being read is kept in place instead.
+  function syncOwnPills(btn) {
+    const ul = el.page.querySelector("[data-own-pills]");
+    if (!ul || current === null) return;
+    const card = ul.closest(".hero"), root = document.documentElement;
+    const still = btn || (card.querySelector(".hero-facts").getBoundingClientRect().bottom <= 0 ? card.nextElementSibling : null);
+    const top = still ? still.getBoundingClientRect().top : 0;
+    root.style.overflowAnchor = "none"; // some browsers correct the position themselves; do it once, the same way everywhere
+    const html = ownPills(current);
+    ul.innerHTML = html;
+    ul.hidden = !html;
+    if (still) window.scrollBy({ top: still.getBoundingClientRect().top - top, behavior: "instant" });
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ""; }));
+  }
+
   function heroCard(meta, data) {
     const revelation = data && data.revelationNote ? data.revelationNote : meta.revelation;
     const st = statusOf(meta.number);
-    const bms = [...bookmarks].filter((r) => r.startsWith(meta.number + ":")).map((r) => Number(r.split(":")[1]));
+    const own = ownPills(meta.number);
 
     return `
       <section class="card hero" aria-labelledby="surahTitle">
@@ -607,13 +632,9 @@
           <div class="hero-ar" lang="ar" dir="rtl">${meta.arabic}</div>
         </div>
 
-        <ul class="pills">
-          <li class="pill pill-accent">${esc(meta.revelation)}</li>
-          <li class="pill"><b>${meta.verses}</b> Ayaat</li>
-          ${st === "ready" ? '<li class="pill pill-status pill-verified">Verified</li>' : st === "partial" ? '<li class="pill pill-status">Partially Verified</li>' : st === "draft" ? '<li class="pill pill-status">Draft</li>' : ""}
-          ${completed.has(meta.number) ? '<li class="pill pill-done">✓ Completed</li>' : ""}
-          ${bms.length ? `<li class="pill pill-bm no-print">${ICON.bookmarkSm} ${bms.map((n) => `<a href="#/surah/${meta.number}/${n}" class="bm-link">${n}</a>`).join(" · ")}</li>` : ""}
-        </ul>
+        <p class="hero-facts">${esc(meta.revelation)} · ${meta.verses} Ayaat</p>
+        ${st === "partial" ? '<ul class="pills"><li class="pill pill-status">Partially Verified</li></ul>' : st === "draft" ? '<ul class="pills"><li class="pill pill-status">Draft</li></ul>' : ""}
+        <ul class="pills" data-own-pills${own ? "" : " hidden"}>${own}</ul>
 
         ${st === "draft" ? `
           <div class="draft-note" role="note">
@@ -622,7 +643,7 @@
           </div>` : ""}
         ${st === "ready" ? `
           <details class="draft-note verified-note">
-            <summary>${ICON.book}<span><b>Verified.</b> Abhi baqi: Roman Urdu par kisi aalim ka review.</span></summary>
+            <summary>${ICON.book}<span>Roman Urdu par aalim ka review abhi baqi hai.</span></summary>
             ${data && data.verificationNote ? `<p><b>Verified.</b> ${esc(data.verificationNote)}</p>` : `<p><b>Verified (final audit, 24 Nov 2026).</b> Is surah ke har tafseeri nukte ko Tafsir Ibn Kathir aur Ma'arif al-Qur'an (quran.com par English tarjuma) se mila kar us ke saath hawala ya label likha gaya hai, aur hadees ke hawale sunnah.com par check kiye gaye. <b>Labels:</b> \"Ghaur (reflection)\" aur \"Amali sabaq (istinbaat)\" tafsir nahi balki naseehat hain; \"hamari wazahat\" / \"ayat ke alfaaz se\" is project ki apni tashreeh hai; tarjume mein qausain (brackets) ke alfaaz wazahati izafa hain. <b>Had-bandiyan:</b> tafseerein English tarjume se padhi gayin; pehle mufassireen ke aqwaal Ibn Kathir ke zariye hain; jin riwayaat ka darja bayan nahi wo wahin likha hai; Roman Urdu par kisi aalim ki nazar-e-saani abhi baqi hai.</p>`}
           </details>` : ""}
         ${st === "partial" ? `
@@ -1143,6 +1164,7 @@
     const holder = btn.closest(".verse, .ayah");
     if (holder) holder.classList.toggle("is-bookmarked", on);
     renderSidebar();
+    syncOwnPills(btn);
     toast(on ? `Ayat ${n} bookmark ho gayi` : `Ayat ${n} ka bookmark hata diya`);
   }
 
@@ -1481,7 +1503,8 @@
 
   el.page.addEventListener("click", async (e) => {
     if (e.target.closest("[data-print]")) { flushNotes(); window.print(); return; }
-    if (e.target.closest("[data-done-btn]") && current !== null) { toggleComplete(current); return; }
+    const doneBtn = e.target.closest("[data-done-btn]");
+    if (doneBtn && current !== null) { toggleComplete(current, doneBtn); return; }
     const back = e.target.closest("[data-to-index]");
     if (back) { backToIndex(back.dataset.toIndex); return; }
     const retry = e.target.closest("[data-retry]");
