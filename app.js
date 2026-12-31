@@ -380,6 +380,7 @@
   const reconcile = legacyMode ? { adopted: 0, keptBoth: 0 } : reconcileLegacy();
 
   const PHONE_LAYOUT = "(max-width: 900px), (max-width: 960px) and (max-height: 500px)"; // same limit as in styles.css (VIS-05)
+  const oneColumn = window.matchMedia("(max-width: 1180px)"); // same limit as .grid-2 in styles.css (VIS-02)
 
   const el = {
     list: $("#surahList"),
@@ -559,6 +560,7 @@
       <p class="footer-note">Notes aap ke isi browser mein mehfooz hain. Doosre device par le jaane ya backup ke liye sidebar mein "Export" istemal karein.</p>
       <p class="print-only print-footer">Quran Study Journal · Surah ${esc(meta.name)} (${meta.number}) · ${new Date().toLocaleDateString()}</p>
     `;
+    if (data) placeVocab(oneColumn.matches);
     if (data) wireNotes(meta.number, data);
     syncDoneButton();
     if (isLoading) return;
@@ -889,6 +891,9 @@
           <div class="box-icon">${ICON.bulb}</div>
           <h2>Lessons / Main Themes</h2>
           ${lessonsHtml}
+        </section>
+
+        <section class="card box box-vocab">
           <p class="box-sub">Ahem Alfaaz &amp; Roots</p>
           <div class="vocab">${vocab}</div>
         </section>
@@ -1420,13 +1425,24 @@
     if (hidden > 0) box.scrollTop -= hidden;
   }
 
+  // VIS-02: the vocabulary box follows the order on screen, so screen readers meet it in the same place.
+  // One column (and print): lessons, vocabulary, notes. Two columns: lessons, notes, vocabulary.
+  function placeVocab(inOneColumn) {
+    const box = el.page.querySelector(".box-vocab");
+    if (!box) return;
+    const notes = $("#saveStatus", el.page).closest(".box");
+    if (inOneColumn) notes.before(box); else notes.after(box);
+  }
+  oneColumn.addEventListener("change", () => placeVocab(oneColumn.matches));
+
   // Phase 1: folded parts must still print in full.
   let foldedForPrint = [];
   window.addEventListener("beforeprint", () => {
+    placeVocab(true);
     foldedForPrint = [...el.page.querySelectorAll("details:not([open])")];
     foldedForPrint.forEach((d) => { d.open = true; });
   });
-  window.addEventListener("afterprint", () => { foldedForPrint.forEach((d) => { d.open = false; }); foldedForPrint = []; });
+  window.addEventListener("afterprint", () => { placeVocab(oneColumn.matches); foldedForPrint.forEach((d) => { d.open = false; }); foldedForPrint = []; });
 
   // Phase 2A: open the section list at the section just read, and move keyboard focus there.
   function backToIndex(from) {

@@ -855,6 +855,9 @@ button { font: inherit; color: inherit; }
   gap: 16px;
   align-items: start;
 }
+/* Vocabulary (VIS-02): full width below lessons and notes. In one column it keeps its place between them. */
+.box-vocab { grid-column: 1 / -1; order: 1; }
+.box-vocab .box-sub { margin-top: 0; }
 
 /* Lessons / Reflection may grow past the 820px reading column on large screens,
    staying centred under it. --wide-w never exceeds the space beside the sidebar. */
@@ -869,6 +872,7 @@ button { font: inherit; color: inherit; }
 /* Two columns only when each box gets enough room (sidebar + 2 × ~400px) */
 @media (max-width: 1180px) {
   .grid-2 { grid-template-columns: 1fr; }
+  .box-vocab { order: 0; }
   .surah-ar { font-size: 17px; }
   .surah-en { font-size: 14px; }
   .surah-nav { padding-left: 8px; padding-right: 8px; }
@@ -899,6 +903,9 @@ button { font: inherit; color: inherit; }
 .vocab { display: grid; gap: 10px; }
 @container (min-width: 640px) {
   .vocab { grid-template-columns: 1fr 1fr; }
+}
+@container (min-width: 960px) {
+  .vocab { grid-template-columns: 1fr 1fr 1fr; }
 }
 .vocab-row {
   display: flex;
