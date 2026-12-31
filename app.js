@@ -445,7 +445,7 @@
     };
   }
 
-  const LONG_MEANINGS = [20, 45, 83]; // too wide for one line in a narrow menu: these rows may use two (styles.css)
+  const LONG_MEANINGS = [20, 45, 59, 73, 77, 83]; // too wide for one line in a narrow menu: these rows may use two (styles.css)
   function renderSidebar() {
     renderFilters();
     const giveFocusBack = holdListFocus();
@@ -1510,6 +1510,7 @@
     store.set(KEY.filter, filter);
     el.search.value = ""; // choosing a filter ends a search
     renderSidebar();
+    if (filter === "all") showActive(); // NV-16: the full list opens at the current Surah
   });
 
   el.page.addEventListener("click", async (e) => {
@@ -1543,7 +1544,7 @@
     renderSidebar();
     if (el.search.value.trim()) showFirst(); else showActive(); // emptied: same as the clear button
   });
-  el.searchClear.addEventListener("click", () => { el.search.value = ""; renderSidebar(); showActive(); el.search.focus(); });
+  el.searchClear.addEventListener("click", () => { el.search.value = ""; renderSidebar(); el.search.focus(); showActive(); }); // focus first: on short windows it scrolls the menu (NV-17)
   const paraJump = $("#paraJump");
   if (paraJump) {
     paraJump.innerHTML = '<option value="">Para par jayein…</option>' + PARAS.map((p) => `<option value="${p.number}">Para ${p.number} · ${esc(p.name)} (${p.start})</option>`).join("");
@@ -1567,7 +1568,12 @@
     importNotes(el.importFile.files[0]);
     el.importFile.value = "";
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") openNav(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    // NV-15: the browser may empty the box without an "input" event, which left the old results in the list.
+    if (document.activeElement === el.search && el.search.value) { el.search.value = ""; renderSidebar(); showActive(); }
+    openNav(false);
+  });
 
   // iPhone Safari may suspend the page without warning — write pending notes first.
   window.addEventListener("pagehide", flushNotes);
