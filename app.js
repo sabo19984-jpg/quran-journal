@@ -379,6 +379,8 @@
   const legacyMode = !migration.done; // migration stopped: keep the old positional keys, change nothing
   const reconcile = legacyMode ? { adopted: 0, keptBoth: 0 } : reconcileLegacy();
 
+  const PHONE_LAYOUT = "(max-width: 900px), (max-width: 960px) and (max-height: 500px)"; // same limit as in styles.css (VIS-05)
+
   const el = {
     list: $("#surahList"),
     sidebar: $("#sidebar"),
@@ -653,7 +655,7 @@
           </div>` : ""}
 
         ${data ? `
-          <details class="fold"${window.matchMedia("(max-width: 900px)").matches ? "" : " open"}>
+          <details class="fold"${window.matchMedia(PHONE_LAYOUT).matches ? "" : " open"}>
           <summary><h2>Surah Overview</h2></summary>
           <p class="overview-text">${esc(data.overview)}</p>
           </details>
@@ -1442,7 +1444,7 @@
   }
 
   /* ---------- Mobile nav ---------- */
-  const drawer = window.matchMedia("(max-width: 900px)");
+  const drawer = window.matchMedia(PHONE_LAYOUT);
   function openNav(open) {
     // While the slide-in menu is open, the page behind it cannot take focus.
     [el.main, el.menuBtn.parentElement].forEach((x) => { x.inert = open; });
