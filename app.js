@@ -831,6 +831,7 @@
     }).join("");
   }
 
+  const SMALL_TITLES = [9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // very long section titles: one smaller size for the whole Surah (styles.css)
   function fullContent(meta, data) {
     const num = meta.number;
     const body = data.sections ? sectionCards(num, data.sections) : ayahCards(num, data.ayahs || []);
@@ -882,7 +883,7 @@
       <div class="section-label">${data.sections ? "Tafsir · Hisson Mein" : "Ayat ba Ayat Tafsir"}</div>
       ${secIndex}
       ${bism}
-      <div class="ayahs">${body}</div>
+      <div class="ayahs${SMALL_TITLES.includes(meta.number) ? " small-titles" : ""}">${body}</div>
 
       <div class="wide">
       <div class="section-label">Sabaq &amp; Reflection</div>

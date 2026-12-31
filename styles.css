@@ -808,6 +808,8 @@ button { font: inherit; color: inherit; }
   letter-spacing: -.01em;
   line-height: 1.35;
 }
+/* Surahs with very long section titles (SMALL_TITLES in app.js): the reading size, never smaller than the translation. Print is unchanged. */
+@media screen { .small-titles .section-title { font-size: var(--read); } }
 .verse { padding: 14px 8px 6px; margin: 0 -8px; }
 .verse-top { display: flex; align-items: center; gap: 8px; min-height: 34px; }
 .vnum-badge {
